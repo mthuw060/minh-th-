@@ -288,6 +288,39 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
  #ai-dang-cat-loi .compare-card-a.is-zoomed,#ai-dang-cat-loi .compare-cell-a.is-zoomed,#ai-dang-cat-loi .compare-card-b.is-zoomed,#ai-dang-cat-loi .compare-cell-b.is-zoomed{animation:none!important;transform:none!important;opacity:1}
 }
 
+
+/* Readability guard: decorative stickers stay behind slide content. */
+.slide>.image-sticker,.slide>.cutout,.slide>.doodle,.slide>.handline{z-index:1}
+.slide>.kicker,.slide>h1,.slide>h2,.slide>h3,.slide>p,
+.slide>.twoCol,.slide>.stack,.slide>.paperNote,.slide>.compare-table,
+.slide>.compare-title,.slide>.compare-intro,.slide>.compare-reset,
+.slide>.compare-footnote,.slide>.three,.slide>.row,.slide>.note,
+.slide>.collage{position:relative;z-index:2}
+.image-sticker{pointer-events:none}
+
+
+/* Keep the portrait illustration inside its frame without cropping the subject. */
+#tho-la-gi .poem-art-wrap{width:min(82%,330px);max-height:100%;align-self:center}
+#tho-la-gi .poem-art-frame{max-height:100%;padding:8px}
+#tho-la-gi .poem-art-frame img{width:100%;height:auto;max-height:clamp(230px,42vh,360px);object-fit:contain}
+#tho-la-gi .poem-art-caption{right:-8px;bottom:-12px;z-index:3}
+/* Clear, even spacing for the three expandable concept groups. */
+#tho-la-gi .concept-accordions{gap:8px;margin-top:12px}
+#tho-la-gi .concept-group{overflow:hidden}
+#tho-la-gi .concept-trigger{min-height:42px}
+#tho-la-gi .concept-detail{padding:10px 14px 12px}
+/* The two comparison columns are the animated PowerPoint objects. */
+#ai-dang-cat-loi .compare-card-a,
+#ai-dang-cat-loi .compare-cell-a,
+#ai-dang-cat-loi .compare-card-b,
+#ai-dang-cat-loi .compare-cell-b{will-change:transform}
+#ai-dang-cat-loi .compare-cell{font-size:clamp(11px,1.15vw,15px)}
+#ai-dang-cat-loi .compare-card p{font-size:clamp(11px,1.1vw,15px)}
+@media(prefers-reduced-motion:reduce){
+ #ai-dang-cat-loi .compare-card-a,#ai-dang-cat-loi .compare-cell-a,
+ #ai-dang-cat-loi .compare-card-b,#ai-dang-cat-loi .compare-cell-b{will-change:auto}
+}
+
 </style>
 </head>
 <body>
@@ -537,24 +570,29 @@ function show(n){
  if(target===current||isTurning)return;
  isTurning=true;
  const oldSlide=slides[current],newSlide=slides[target];
- if(oldSlide.id==='ai-dang-cat-loi'){cancelCompareWait();resetCompareAnimation();}
+ // If the comparison slide is being left during its one-second delay,
+ // cancel only the pending start. Already-started animations keep their result.
+ if(oldSlide.id==='ai-dang-cat-loi')cancelCompareWait();
  const direction=target>current?'turning-next':'turning-prev';
  newSlide.classList.add('active','turning',direction);
  current=target;
  document.getElementById('bar').style.width=((current+1)/slides.length*100)+'%';
  let finished=false;
+ let fallbackTimer;
  const finish=()=>{
   if(finished)return;
   finished=true;
+  clearTimeout(fallbackTimer);
   oldSlide.classList.remove('active');
-  newSlide.classList.remove('turning','turning-next','turning-prev','drop-in');
+  newSlide.classList.remove('turning','turning-next','turning-prev');
   isTurning=false;
   if(newSlide.id==='ai-dang-cat-loi')scheduleCompareReveal();
  };
- // Two animation frames ensure the browser paints the slide above/below
- // the viewport before transitioning it smoothly into the center.
- requestAnimationFrame(()=>requestAnimationFrame(()=>newSlide.classList.add('drop-in')));
- window.setTimeout(finish,1650);
+ // Finish on the real page-drop animation event, with a safety fallback.
+ newSlide.addEventListener('animationend',event=>{
+  if(event.target===newSlide&&(event.animationName==='dropPage'||event.animationName==='dropPageReverse'))finish();
+ });
+ fallbackTimer=window.setTimeout(finish,1950);
 }
 let compareWaitTimer=null,compareHasPlayed=false;
 function cancelCompareWait(){
@@ -572,6 +610,8 @@ function scheduleCompareReveal(){
  compareWaitTimer=window.setTimeout(()=>{
   compareWaitTimer=null;
   if(current!==slides.indexOf(section))return;
+  // Two content columns behave like two PowerPoint objects:
+  // first column starts now; second column starts 0.5 seconds later via CSS.
   section.querySelectorAll('.compare-card-a,.compare-cell-a').forEach(el=>el.classList.add('is-zoomed'));
   section.querySelectorAll('.compare-card-b,.compare-cell-b').forEach(el=>el.classList.add('is-zoomed'));
   compareHasPlayed=true;
