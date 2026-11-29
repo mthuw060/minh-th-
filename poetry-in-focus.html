@@ -197,22 +197,41 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 .slide:nth-child(8) .twoCol>div:last-child>div:first-child{padding:15px 18px!important}
 .slide:nth-child(8) .twoCol>div:last-child>div:first-child .marker{font-size:clamp(20px,2.4vw,34px)!important}
 .slide:nth-child(8) .twoCol>div:last-child>p{font-size:clamp(17px,2vw,28px)!important;text-align:center!important}
+
+.cover-art{background:#dce6d9;display:grid;place-items:center}
+.cover-art:before,.cover-art:after{display:none!important;content:none!important}
+.cover-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.toc-trigger{border:0;cursor:pointer;font:700 clamp(10px,1.15vw,16px) "Roboto Mono";text-transform:uppercase}
+.toc-trigger:hover{background:var(--blue);color:#fff;transform:translateY(-3px) rotate(-3deg)!important}
+.toc-backdrop{position:fixed;inset:0;z-index:5000;background:#171717a8;display:grid;place-items:center;padding:18px;animation:backdropFade .2s ease-out both}
+.toc-panel{width:min(620px,94vw);max-height:min(82vh,760px);overflow:auto;background:#f6eedf;color:#292929;border:2px solid #292929;box-shadow:9px 10px 0 #17171744;padding:clamp(20px,4vw,34px);position:relative}
+.toc-panel h2{font:900 clamp(25px,4vw,42px)/1 "Be Vietnam Pro";margin:0 45px 8px 0}
+.toc-panel .toc-intro{font:500 12px/1.5 "Roboto Mono";opacity:.7;margin:0 0 18px}
+.toc-close{position:absolute;right:14px;top:10px;border:0;background:transparent;font-size:28px;cursor:pointer}
+.toc-list{display:grid;gap:7px}
+.toc-link{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid #29292925;background:#fffdf7;color:#292929;padding:11px 13px;cursor:pointer;font:700 13px "Be Vietnam Pro";transition:background .16s,transform .16s,border-color .16s}
+.toc-link .toc-no{font:500 10px "Roboto Mono";opacity:.58;min-width:24px}
+.toc-link:hover{transform:translateX(3px);background:#f2e3b4}
+.toc-link[aria-current="location"]{background:#3979b9;color:white;border-color:#3979b9}
+.toc-link[aria-current="location"] .toc-no{opacity:.9}
+@media(max-width:600px){.toc-panel{padding:18px}.toc-link{padding:10px;font-size:12px}}
+
 </style>
 </head>
 <body>
 <div class="sound-dock"><button id="musicToggle" aria-pressed="false">♫ MUSIC OFF</button><button id="sfxToggle" aria-pressed="false">✧ SFX OFF</button></div>
 
 <main class="deck" aria-label="POETRY IN FOCUS presentation">
-<section class="slide paper active">
+<section id="poetry-cover" section class="slide paper active">
   <div class="sparkle-layer" aria-hidden="true"></div>
   <div class="kicker">A visual journey through literature <span style="float:right">student art journal ✳</span></div>
   <div style="position:absolute;left:5%;top:19%;z-index:3">
     <h1>POETRY</h1><div class="row" style="margin-top:8px"><span style="background:var(--yellow);padding:5px 13px;transform:rotate(-2deg);font:900 clamp(38px,6vw,88px)/.95 'Be Vietnam Pro';letter-spacing:-.07em">IN FOCUS</span><span class="doodle" style="position:static">✳</span></div>
     <p class="kicker" style="margin-top:18px">TRI THỨC NGỮ VĂN · THƠ</p>
   </div>
-  <div class="photo" style="position:absolute;right:5%;top:12%;width:39%;height:68%;transform:rotate(3deg);border:8px solid var(--white);box-shadow:4px 7px 0 #29292922"><span class="sun"></span><span class="hill"></span><span class="hill two"></span></div>
+  <div class="photo cover-art" style="position:absolute;right:5%;top:12%;width:39%;height:68%;transform:rotate(3deg);border:8px solid var(--white);box-shadow:4px 7px 0 #29292922"><img src="assets/poetry-flowers.jpg" alt="Minh họa cô bé và chú thỏ giữa vườn hoa xanh" loading="eager"></div>
   <div class="sticker blueTag" style="position:absolute;right:8%;bottom:12%">A WORLD MADE OF WORDS</div>
-  <div class="sticker" style="position:absolute;left:8%;bottom:13%;transform:rotate(-7deg)">✎ OPEN YOUR MIND</div>
+  <button class="sticker toc-trigger" id="openToc" type="button" aria-haspopup="dialog" aria-expanded="false" style="position:absolute;left:8%;bottom:13%;transform:rotate(-7deg)">✎ OPEN YOUR MIND</button>
   <span class="doodle" style="left:3%;top:49%;transform:rotate(-18deg)">✳</span><span class="doodle" style="right:42%;bottom:12%;color:var(--coral);transform:rotate(14deg)">☆</span>
   <div class="tape" style="left:48%;top:9%;width:12%;transform:rotate(18deg)"></div>
   <p class="marker" style="position:absolute;left:39%;bottom:9%;font-size:clamp(15px,2vw,27px);transform:rotate(-8deg)">words, feelings & little things</p>
@@ -220,7 +239,7 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 <span class="image-sticker" aria-hidden="true" style="position:absolute;right:1.2%;top:1.2%;left:auto;bottom:auto;transform:rotate(9deg)">🐝</span><span class="image-sticker small" aria-hidden="true" style="position:absolute;left:1.2%;bottom:1.2%;right:auto;top:auto;transform:rotate(-9deg)">🍓</span>
 <button class="explore-btn" data-slide="1" type="button">OPEN THE SECRET</button>
 </section>
-<section class="slide sage">
+<section id="tho-la-gi" section class="slide sage">
   <div class="sparkle-layer" aria-hidden="true"></div>
   <div class="kicker">THE STARTING POINT · KEY IDEA</div>
   <div class="twoCol" style="margin-top:3%">
@@ -240,7 +259,7 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 <span class="image-sticker" aria-hidden="true" style="position:absolute;right:1.2%;top:1.2%;left:auto;bottom:auto;transform:rotate(9deg)">🍓</span><span class="image-sticker small" aria-hidden="true" style="position:absolute;left:1.2%;bottom:1.2%;right:auto;top:auto;transform:rotate(-9deg)">⭐</span>
 <button class="explore-btn" data-slide="2" type="button">TAP TO REVEAL</button>
 </section>
-<section class="slide sky">
+<section id="ai-dang-cat-loi" section class="slide sky">
   <div class="sparkle-layer" aria-hidden="true"></div>
   <div class="kicker">INSIDE THE POEM · VOICE & FEELING</div>
   <h2 style="margin-top:3%">AI ĐANG CẤT LỜI?</h2>
@@ -256,7 +275,7 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 <span class="image-sticker" aria-hidden="true" style="position:absolute;right:1.2%;top:1.2%;left:auto;bottom:auto;transform:rotate(9deg)">🐈</span><span class="image-sticker small" aria-hidden="true" style="position:absolute;left:1.2%;bottom:1.2%;right:auto;top:auto;transform:rotate(-9deg)">🌼</span>
 <button class="explore-btn" data-slide="3" type="button">OPEN THE NOTE</button>
 </section>
-<section class="slide paper">
+<section id="mach-cam-xuc" section class="slide paper">
   <div class="sparkle-layer" aria-hidden="true"></div>
   <div class="kicker">FOLLOW THE LINE · EMOTIONAL JOURNEY</div>
   <h2 style="margin-top:3%">MẠCH CẢM XÚC</h2>
@@ -276,7 +295,7 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 <span class="image-sticker" aria-hidden="true" style="position:absolute;right:1.2%;top:1.2%;left:auto;bottom:auto;transform:rotate(9deg)">🐟</span><span class="image-sticker small" aria-hidden="true" style="position:absolute;left:1.2%;bottom:1.2%;right:auto;top:auto;transform:rotate(-9deg)">✦</span>
 <button class="explore-btn" data-slide="4" type="button">TRY THE JOURNEY</button>
 </section>
-<section class="slide lav">
+<section id="ngon-ngu-tho" section class="slide lav">
   <div class="sparkle-layer" aria-hidden="true"></div>
   <div class="kicker">WORD PLAY · THE LANGUAGE OF POETRY</div>
   <div class="twoCol" style="margin-top:4%">
@@ -294,7 +313,7 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 <span class="image-sticker" aria-hidden="true" style="position:absolute;right:1.2%;top:1.2%;left:auto;bottom:auto;transform:rotate(9deg)">🌼</span><span class="image-sticker small" aria-hidden="true" style="position:absolute;left:1.2%;bottom:1.2%;right:auto;top:auto;transform:rotate(-9deg)">🍊</span>
 <button class="explore-btn" data-slide="5" type="button">EXPLORE WORDS</button>
 </section>
-<section class="slide sky">
+<section id="hinh-anh-tho" section class="slide sky">
   <div class="sparkle-layer" aria-hidden="true"></div>
   <div class="kicker">SEE IT · FEEL IT · IMAGINE IT</div>
   <h2 style="margin-top:3%">HÌNH ẢNH THƠ</h2>
@@ -311,7 +330,7 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 <span class="image-sticker" aria-hidden="true" style="position:absolute;right:1.2%;top:1.2%;left:auto;bottom:auto;transform:rotate(9deg)">🐙</span><span class="image-sticker small" aria-hidden="true" style="position:absolute;left:1.2%;bottom:1.2%;right:auto;top:auto;transform:rotate(-9deg)">🐠</span>
 <button class="explore-btn" data-slide="6" type="button">LOOK CLOSER</button>
 </section>
-<section class="slide sage">
+<section id="the-tho" section class="slide sage">
   <div class="sparkle-layer" aria-hidden="true"></div>
   <div class="kicker">FORMS & PATTERNS · POETIC STRUCTURE</div>
   <h2 style="margin-top:3%">THỂ THƠ</h2>
@@ -326,7 +345,7 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 <span class="image-sticker" aria-hidden="true" style="position:absolute;right:1.2%;top:1.2%;left:auto;bottom:auto;transform:rotate(9deg)">⭐</span><span class="image-sticker small" aria-hidden="true" style="position:absolute;left:1.2%;bottom:1.2%;right:auto;top:auto;transform:rotate(-9deg)">🍓</span>
 <button class="explore-btn" data-slide="7" type="button">MATCH THE FORMS</button>
 </section>
-<section class="slide paper">
+<section id="van-va-nhip" section class="slide paper">
   <div class="sparkle-layer" aria-hidden="true"></div>
   <div class="kicker">SOUND & FLOW · RHYME AND RHYTHM</div>
   <h2 style="margin-top:3%">VẦN & NHỊP</h2>
@@ -345,7 +364,7 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 <span class="image-sticker" aria-hidden="true" style="position:absolute;right:1.2%;top:1.2%;left:auto;bottom:auto;transform:rotate(9deg)">🐠</span><span class="image-sticker small" aria-hidden="true" style="position:absolute;left:1.2%;bottom:1.2%;right:auto;top:auto;transform:rotate(-9deg)">🎵</span>
 <button class="explore-btn" data-slide="8" type="button">TRY RHYME & RHYTHM</button>
 </section>
-<section class="slide peach">
+<section id="doc-tho-nhan-ra-dieu-gi" section class="slide peach">
   <div class="sparkle-layer" aria-hidden="true"></div>
   <div class="kicker">A LITTLE CHALLENGE · THINK & PLAY</div>
   <h2 style="margin-top:3%">ĐỌC THƠ, NHẬN RA ĐIỀU GÌ?</h2>
@@ -365,7 +384,7 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 <button class="explore-btn" data-slide="9" type="button">START THE QUIZ</button>
 </section>
 
-<section class="slide sage">
+<section id="tong-ket" section class="slide sage">
   <div class="sparkle-layer" aria-hidden="true"></div>
   <div class="kicker">THE FINAL CHECK · RECAP YOUR KNOWLEDGE</div>
   <div style="margin-top:4%;max-width:78%">
@@ -383,7 +402,7 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
   <span class="image-sticker small" aria-hidden="true" style="position:absolute;left:1.2%;bottom:1.2%;right:auto;top:auto;transform:rotate(-9deg)">🌼</span>
   <button class="explore-btn" data-slide="10" type="button">LET'S RECAP!</button>
 </section>
-<section class="slide blue">
+<section id="poetry-stays" section class="slide blue">
   <div class="sparkle-layer" aria-hidden="true"></div>
   <div class="kicker">ONE LAST PAGE · KEEP THE FEELING</div>
   <div class="twoCol" style="margin-top:5%">
@@ -406,6 +425,23 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 
 <script>
 const slides=[...document.querySelectorAll('.slide')];let current=0,isTurning=false;
+const tocItems=[
+ ['poetry-cover','POETRY IN FOCUS'],['tho-la-gi','THƠ LÀ GÌ?'],['ai-dang-cat-loi','AI ĐANG CẤT LỜI?'],
+ ['mach-cam-xuc','MẠCH CẢM XÚC'],['ngon-ngu-tho','NGÔN NGỮ THƠ'],['hinh-anh-tho','HÌNH ẢNH THƠ'],
+ ['the-tho','THỂ THƠ'],['van-va-nhip','VẦN & NHỊP'],['doc-tho-nhan-ra-dieu-gi','ĐỌC THƠ, NHẬN RA ĐIỀU GÌ?'],
+ ['tong-ket','BẠN CÒN NHỚ GÌ?'],['poetry-stays','POETRY STAYS.']
+];
+function closeToc(){const el=document.querySelector('.toc-backdrop');if(el)el.remove();document.getElementById('openToc')?.setAttribute('aria-expanded','false')}
+function openToc(){
+ if(document.querySelector('.toc-backdrop'))return;
+ const backdrop=document.createElement('div');backdrop.className='toc-backdrop';
+ backdrop.innerHTML='<div class="toc-panel" role="dialog" aria-modal="true" aria-labelledby="tocTitle"><button class="toc-close" type="button" aria-label="Đóng mục lục">×</button><h2 id="tocTitle">TABLE OF CONTENTS</h2><p class="toc-intro">CHỌN MỘT PHẦN ĐỂ ĐI ĐẾN NỘI DUNG TƯƠNG ỨNG ✳</p><nav class="toc-list" aria-label="Mục lục bài thuyết trình"></nav></div>';
+ const list=backdrop.querySelector('.toc-list');
+ tocItems.forEach(([id,label],i)=>{const b=document.createElement('button');b.type='button';b.className='toc-link';b.dataset.target=id;b.innerHTML='<span class="toc-no">'+String(i+1).padStart(2,'0')+'</span><span>'+label+'</span>';if(i===current)b.setAttribute('aria-current','location');b.addEventListener('click',()=>{const target=slides.findIndex(x=>x.id===id);closeToc();if(target>=0&&target!==current)show(target)});list.appendChild(b)});
+ backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeToc()});backdrop.querySelector('.toc-close').addEventListener('click',closeToc);document.body.appendChild(backdrop);document.getElementById('openToc')?.setAttribute('aria-expanded','true');backdrop.querySelector('.toc-close').focus();
+}
+document.getElementById('openToc')?.addEventListener('click',openToc);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeToc()});
 function show(n){
  const target=Math.max(0,Math.min(slides.length-1,n));
  if(target===current||isTurning)return;
