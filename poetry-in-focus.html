@@ -151,6 +151,37 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 .slide .explore-btn:active{transform:translateY(2px) scale(.96);box-shadow:1px 2px 0 #29292922}
 @media(prefers-reduced-motion:reduce){.interact-backdrop,.interact-paper,.interact-paper .interact-actions > button,.interact-paper .choice,.interact-paper .drag-token,.interact-paper .drop-zone{animation:none!important}}
 
+
+/* Reliable slide transition: starts off-screen, then drops into place.
+   This uses CSS transitions rather than animationend events. */
+.slide.turning{
+  translate:none!important;
+  transform:translate(-50%,-150%) rotate(-1.5deg);
+  transition:none;
+  z-index:15;
+}
+.slide.turning.turning-prev{transform:translate(-50%,50%) rotate(1.5deg)}
+.slide.turning.drop-in{
+  transition:transform 1.5s cubic-bezier(.2,.78,.22,1);
+  transform:translate(-50%,-50%) rotate(0);
+}
+.slide.turning-next,.slide.turning-prev{animation:none!important}
+.slide.turning::before{opacity:.35}
+@media(prefers-reduced-motion:reduce){
+  .slide.turning.drop-in{transition:transform .35s ease-out}
+}
+/* Keep decorative doodles behind readable slide content. */
+.slide .image-sticker,.slide .cutout,.slide .doodle,.slide .handline{z-index:1!important}
+.slide .halftone{z-index:0!important}
+.slide > *:not(.sparkle-layer):not(.image-sticker):not(.cutout):not(.doodle):not(.handline):not(.halftone){
+  position:relative;
+  z-index:2;
+}
+.slide > .photo{z-index:1}
+.slide > .explore-btn{z-index:30}
+.slide .twoCol{min-width:0}
+.slide .twoCol > *{min-width:0}
+
 </style>
 </head>
 <body>
@@ -365,7 +396,8 @@ function show(n){
  if(target===current||isTurning)return;
  isTurning=true;
  const oldSlide=slides[current],newSlide=slides[target];
- newSlide.classList.add('active','turning',target>current?'turning-next':'turning-prev');
+ const direction=target>current?'turning-next':'turning-prev';
+ newSlide.classList.add('active','turning',direction);
  current=target;
  document.getElementById('bar').style.width=((current+1)/slides.length*100)+'%';
  let finished=false;
@@ -373,15 +405,13 @@ function show(n){
   if(finished)return;
   finished=true;
   oldSlide.classList.remove('active');
-  newSlide.classList.remove('turning','turning-next','turning-prev');
+  newSlide.classList.remove('turning','turning-next','turning-prev','drop-in');
   isTurning=false;
  };
- // Animationend is the normal path; timeout is a safety net so navigation
- // can never remain locked if a browser suppresses the animation event.
- newSlide.addEventListener('animationend',e=>{
-  if(e.target===newSlide&&(e.animationName==='dropPage'||e.animationName==='dropPageReverse'))finish();
- });
- window.setTimeout(finish,1950);
+ // Two animation frames ensure the browser paints the slide above/below
+ // the viewport before transitioning it smoothly into the center.
+ requestAnimationFrame(()=>requestAnimationFrame(()=>newSlide.classList.add('drop-in')));
+ window.setTimeout(finish,1650);
 }
 function next(){show(current+1)}function prev(){show(current-1)}
 document.getElementById('next').addEventListener('click',next);document.getElementById('prev').addEventListener('click',prev);
