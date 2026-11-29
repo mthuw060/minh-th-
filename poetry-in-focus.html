@@ -233,6 +233,50 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 #tho-la-gi .concept-detail[hidden]{display:none}
 @media(max-width:700px){#tho-la-gi .concept-accordions{gap:7px}#tho-la-gi .concept-trigger{padding:9px 11px}}
 
+
+/* Slide 2: the supplied Tho Duyen artwork replaces the generic landscape. */
+#tho-la-gi .poem-art-wrap{position:relative;justify-self:center;width:min(78%,360px);margin:0 auto}
+#tho-la-gi .poem-art-frame{margin:0;padding:9px;background:#fffdf7;border:1px solid #29292920;box-shadow:7px 9px 0 #29292918;transform:rotate(2deg)}
+#tho-la-gi .poem-art-frame img{display:block;width:100%;height:clamp(220px,34vw,390px);object-fit:cover;object-position:center 34%}
+#tho-la-gi .poem-art-caption{position:absolute;right:-12px;bottom:-16px;font-size:clamp(9px,.9vw,12px);transform:rotate(-3deg)}
+/* Slide 3: consistent comparison criteria, with responsive vertical stacking. */
+#ai-dang-cat-loi.compare-slide{padding-top:3.5%;padding-bottom:3.2%}
+#ai-dang-cat-loi .compare-title{margin-top:1.2%;font-size:clamp(28px,4vw,58px)}
+#ai-dang-cat-loi .compare-intro{margin-top:7px;font-size:clamp(11px,1.1vw,15px);opacity:.78}
+#ai-dang-cat-loi .compare-table{display:grid;grid-template-columns:.78fr 1.35fr 1.35fr;gap:8px 10px;margin-top:2.2%;align-items:stretch}
+#ai-dang-cat-loi .compare-head{min-width:0}
+#ai-dang-cat-loi .compare-blank{display:flex;align-items:end;padding:0 8px 10px;font:700 clamp(9px,.85vw,12px) "Roboto Mono";letter-spacing:.08em;opacity:.65}
+#ai-dang-cat-loi .compare-card{background:#fffdf7;border:1px solid #29292924;padding:12px 15px;box-shadow:3px 4px 0 #29292913;opacity:1;transform:scale(.96);transform-origin:center}
+#ai-dang-cat-loi .compare-card-a{border-top:5px solid var(--blue)}
+#ai-dang-cat-loi .compare-card-b{border-top:5px solid var(--coral)}
+#ai-dang-cat-loi .compare-label{font:700 9px "Roboto Mono";letter-spacing:.1em;opacity:.62}
+#ai-dang-cat-loi .compare-card h3{font-size:clamp(14px,1.6vw,22px);margin:7px 0}
+#ai-dang-cat-loi .compare-card p{font-size:clamp(10px,1.05vw,14px);line-height:1.45}
+#ai-dang-cat-loi .compare-criterion{display:flex;align-items:center;padding:9px 10px;background:#f2c94c;font:800 clamp(9px,.95vw,13px) "Roboto Mono";letter-spacing:.04em}
+#ai-dang-cat-loi .compare-cell{display:flex;align-items:center;padding:10px 13px;background:#fffdf7d9;border:1px solid #29292918;font-size:clamp(10px,1.05vw,14px);line-height:1.45}
+#ai-dang-cat-loi .compare-reset{margin-top:12px;border:1.5px solid #292929;background:#fffdf7;padding:8px 13px;box-shadow:3px 3px 0 #29292918;font:800 10px "Roboto Mono";letter-spacing:.05em;cursor:pointer}
+#ai-dang-cat-loi .compare-reset:hover{background:var(--yellow)}
+#ai-dang-cat-loi .compare-footnote{position:absolute;right:5%;bottom:4%;max-width:60%;text-align:right;font:700 clamp(8px,.8vw,11px) "Roboto Mono";letter-spacing:.04em;opacity:.65}
+#ai-dang-cat-loi .compare-card.is-zoomed{animation:compareZoom 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes compareZoom{0%{transform:scale(.96)}65%{transform:scale(1.035)}100%{transform:scale(1)}}
+@media(max-width:700px){
+ #tho-la-gi .twoCol{grid-template-columns:1fr .8fr;gap:3%}
+ #tho-la-gi .poem-art-wrap{width:94%}
+ #tho-la-gi .poem-art-frame img{height:clamp(180px,43vw,260px)}
+ #ai-dang-cat-loi.compare-slide{overflow-y:auto}
+ #ai-dang-cat-loi .compare-title{font-size:clamp(25px,6vw,38px)}
+ #ai-dang-cat-loi .compare-table{display:block;margin-top:12px}
+ #ai-dang-cat-loi .compare-blank{display:none}
+ #ai-dang-cat-loi .compare-card{margin-bottom:8px;padding:10px 12px}
+ #ai-dang-cat-loi .compare-criterion{margin-top:9px;padding:7px 9px}
+ #ai-dang-cat-loi .compare-cell{margin-top:5px;padding:8px 10px}
+ #ai-dang-cat-loi .compare-cell::before{content:"";display:none}
+ #ai-dang-cat-loi .compare-footnote{position:static;margin-top:12px;max-width:none;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){
+ #ai-dang-cat-loi .compare-card.is-zoomed{animation:none!important;transform:scale(1)}
+}
+
 </style>
 </head>
 <body>
@@ -278,10 +322,9 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
         </section>
       </div>
     </div>
-    <div style="position:relative">
-      <div class="photo" style="height:260px;transform:rotate(3deg);border:7px solid var(--white)"><span class="sun"></span><span class="hill"></span><span class="hill two"></span></div>
-      <span class="doodle" style="right:-5%;top:-12%">↗</span><div class="sticker" style="position:absolute;left:-8%;bottom:-12%">REMEMBER THIS!</div>
-      <p class="marker" style="margin-top:30px;text-align:right;font-size:clamp(16px,2vw,26px)">not just words ♡</p>
+    <div class="poem-art-wrap">
+      <figure class="poem-art-frame"><img src="assets/tho-duyen.jpg" alt="Minh họa tranh Thơ Duyên của Can Tiểu Hy" loading="lazy"></figure>
+      <span class="sticker blueTag poem-art-caption">THƠ DUYÊN · CAN TIỂU HY</span>
     </div>
   </div>
   <span class="doodle" style="left:47%;bottom:8%">〰</span>
@@ -289,21 +332,27 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 <span class="image-sticker" aria-hidden="true" style="position:absolute;right:1.2%;top:1.2%;left:auto;bottom:auto;transform:rotate(9deg)">🍓</span><span class="image-sticker small" aria-hidden="true" style="position:absolute;left:1.2%;bottom:1.2%;right:auto;top:auto;transform:rotate(-9deg)">⭐</span>
 
 </section>
-<section id="ai-dang-cat-loi" class="slide sky">
+<section id="ai-dang-cat-loi" class="slide sky compare-slide">
   <div class="sparkle-layer" aria-hidden="true"></div>
   <div class="kicker">INSIDE THE POEM · VOICE & FEELING</div>
-  <h2 style="margin-top:3%">AI ĐANG CẤT LỜI?</h2>
-  <div class="twoCol" style="margin-top:2%">
-    <div class="photo" style="height:300px;border:8px solid var(--white);transform:rotate(-3deg)"><span class="sun"></span><span class="hill"></span><span class="hill two"></span><span class="photoLabel">A MOMENT / A FEELING</span></div>
-    <div class="stack">
-      <div class="paperNote"><span class="sticker blueTag">THƠ TRỮ TÌNH</span><p class="body" style="margin-top:12px">Tập trung thể hiện thế giới nội tâm, những rung động và tình cảm của chủ thể trữ tình.</p></div>
-      <div class="paperNote" style="transform:rotate(2deg)"><span class="sticker coralTag">NHÂN VẬT TRỮ TÌNH</span><p class="body" style="margin-top:12px">Người trực tiếp bộc lộ cảm xúc trong bài thơ; có liên hệ với tác giả nhưng không hoàn toàn đồng nhất với tác giả.</p></div>
-    </div>
+  <h2 class="compare-title">AI ĐANG CẤT LỜI?</h2>
+  <p class="compare-intro">Đặt hai khái niệm cạnh nhau để thấy rõ điểm khác biệt.</p>
+  <div class="compare-table" aria-label="So sánh thơ trữ tình và nhân vật trữ tình theo cùng tiêu chí">
+    <div class="compare-head compare-blank"><span>CÙNG TIÊU CHÍ</span></div>
+    <div class="compare-head compare-card compare-card-a"><span class="compare-label">01 · KHÁI NIỆM</span><h3>THƠ TRỮ TÌNH</h3><p>Tập trung thể hiện thế giới nội tâm, những rung động và tình cảm của chủ thể trữ tình.</p></div>
+    <div class="compare-head compare-card compare-card-b"><span class="compare-label">02 · KHÁI NIỆM</span><h3>NHÂN VẬT TRỮ TÌNH</h3><p>Người trực tiếp bộc lộ cảm xúc trong bài thơ; có liên hệ với tác giả nhưng không hoàn toàn đồng nhất với tác giả.</p></div>
+    <div class="compare-criterion">BẢN CHẤT</div>
+    <div class="compare-cell">Một loại thơ chú trọng biểu đạt cảm xúc và đời sống nội tâm.</div>
+    <div class="compare-cell">Hình tượng/tiếng nói trữ tình trực tiếp bộc lộ cảm xúc trong bài thơ.</div>
+    <div class="compare-criterion">TRỌNG TÂM</div>
+    <div class="compare-cell">Thế giới nội tâm, tình cảm và những rung động được thể hiện.</div>
+    <div class="compare-cell">Ai đang cảm nhận, suy nghĩ và cất lời trong bài thơ.</div>
+    <div class="compare-criterion">ĐIỀU CẦN NHỚ</div>
+    <div class="compare-cell">Là đặc điểm của tác phẩm/loại thơ, không phải tên gọi của người nói.</div>
+    <div class="compare-cell">Có liên hệ với tác giả nhưng không mặc định chính là tác giả.</div>
   </div>
-  <span class="doodle" style="right:4%;top:24%">♡</span><span class="doodle" style="left:5%;bottom:8%;color:var(--coral)">✳</span>
-<span class="cutout big blueInk" style="right:5%;bottom:8%;transform:rotate(12deg)">〰</span><span class="cutout mid redInk" style="left:4%;top:20%;transform:rotate(-12deg)">✿</span><span class="halftone" style="right:5%;top:8%"></span>
-<span class="image-sticker" aria-hidden="true" style="position:absolute;right:1.2%;top:1.2%;left:auto;bottom:auto;transform:rotate(9deg)">🐈</span><span class="image-sticker small" aria-hidden="true" style="position:absolute;left:1.2%;bottom:1.2%;right:auto;top:auto;transform:rotate(-9deg)">🌼</span>
-<button class="explore-btn" data-slide="3" type="button">OPEN THE NOTE</button>
+  <button class="compare-reset" id="compareReset" type="button">↻ ĐẶT LẠI HIỆU ỨNG</button>
+  <p class="compare-footnote">MẸO NHỚ: THƠ TRỮ TÌNH = KIỂU THƠ · NHÂN VẬT TRỮ TÌNH = TIẾNG NÓI TRONG BÀI THƠ</p>
 </section>
 <section id="mach-cam-xuc" class="slide paper">
   <div class="sparkle-layer" aria-hidden="true"></div>
@@ -477,6 +526,7 @@ function show(n){
  if(target===current||isTurning)return;
  isTurning=true;
  const oldSlide=slides[current],newSlide=slides[target];
+ if(oldSlide.id==='ai-dang-cat-loi')cancelCompareWait();
  const direction=target>current?'turning-next':'turning-prev';
  newSlide.classList.add('active','turning',direction);
  current=target;
@@ -488,12 +538,33 @@ function show(n){
   oldSlide.classList.remove('active');
   newSlide.classList.remove('turning','turning-next','turning-prev','drop-in');
   isTurning=false;
+  if(newSlide.id==='ai-dang-cat-loi')scheduleCompareReveal();
  };
  // Two animation frames ensure the browser paints the slide above/below
  // the viewport before transitioning it smoothly into the center.
  requestAnimationFrame(()=>requestAnimationFrame(()=>newSlide.classList.add('drop-in')));
  window.setTimeout(finish,1650);
 }
+let compareWaitTimer=null,compareHasPlayed=false;
+function cancelCompareWait(){if(compareWaitTimer!==null){clearTimeout(compareWaitTimer);compareWaitTimer=null}}
+function scheduleCompareReveal(){
+ const section=document.getElementById('ai-dang-cat-loi');
+ if(!section||compareHasPlayed)return;
+ cancelCompareWait();
+ compareWaitTimer=window.setTimeout(()=>{
+  compareWaitTimer=null;
+  if(current!==slides.indexOf(section))return;
+  section.querySelectorAll('.compare-card').forEach(card=>card.classList.add('is-zoomed'));
+  compareHasPlayed=true;
+ },1000);
+}
+document.getElementById('compareReset')?.addEventListener('click',()=>{
+ const section=document.getElementById('ai-dang-cat-loi');
+ if(!section)return;
+ cancelCompareWait();compareHasPlayed=false;
+ section.querySelectorAll('.compare-card').forEach(card=>card.classList.remove('is-zoomed'));
+ if(current===slides.indexOf(section))scheduleCompareReveal();
+});
 function next(){show(current+1)}function prev(){show(current-1)}
 document.getElementById('next').addEventListener('click',next);document.getElementById('prev').addEventListener('click',prev);
 slides.forEach(slide=>slide.addEventListener('click',e=>{if(e.target.closest('button,a,input,textarea,select,[role="button"],.interact-backdrop'))return;next()}));
