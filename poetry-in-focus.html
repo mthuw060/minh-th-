@@ -257,8 +257,16 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 #ai-dang-cat-loi .compare-reset{margin-top:12px;border:1.5px solid #292929;background:#fffdf7;padding:8px 13px;box-shadow:3px 3px 0 #29292918;font:800 10px "Roboto Mono";letter-spacing:.05em;cursor:pointer}
 #ai-dang-cat-loi .compare-reset:hover{background:var(--yellow)}
 #ai-dang-cat-loi .compare-footnote{position:absolute;right:5%;bottom:4%;max-width:60%;text-align:right;font:700 clamp(8px,.8vw,11px) "Roboto Mono";letter-spacing:.04em;opacity:.65}
-#ai-dang-cat-loi .compare-card.is-zoomed{animation:compareZoom 1s cubic-bezier(.2,.8,.2,1) both}\n#ai-dang-cat-loi .compare-card-b.is-zoomed{animation-delay:.5s}
-@keyframes compareZoom{0%{transform:scale(.96)}65%{transform:scale(1.035)}100%{transform:scale(1)}}
+/* PowerPoint-like entrance: two complete comparison columns zoom in automatically. */
+#ai-dang-cat-loi .compare-card-a,
+#ai-dang-cat-loi .compare-cell-a,
+#ai-dang-cat-loi .compare-card-b,
+#ai-dang-cat-loi .compare-cell-b{transform:scale(.94);transform-origin:center}
+#ai-dang-cat-loi .compare-card-a.is-zoomed,
+#ai-dang-cat-loi .compare-cell-a.is-zoomed{animation:compareZoomIn 1s cubic-bezier(.2,.75,.25,1) both}
+#ai-dang-cat-loi .compare-card-b.is-zoomed,
+#ai-dang-cat-loi .compare-cell-b.is-zoomed{animation:compareZoomIn 1s cubic-bezier(.2,.75,.25,1) .5s both}
+@keyframes compareZoomIn{0%{transform:scale(.94);opacity:.65}70%{transform:scale(1.025);opacity:1}100%{transform:scale(1);opacity:1}}
 @media(max-width:700px){
  #tho-la-gi .twoCol{grid-template-columns:1fr .8fr;gap:3%}
  #tho-la-gi .poem-art-wrap{width:94%}
@@ -270,11 +278,14 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
  #ai-dang-cat-loi .compare-card{margin-bottom:8px;padding:10px 12px}
  #ai-dang-cat-loi .compare-criterion{margin-top:9px;padding:7px 9px}
  #ai-dang-cat-loi .compare-cell{margin-top:5px;padding:8px 10px}
- #ai-dang-cat-loi .compare-cell::before{display:block;font:700 9px "Roboto Mono";letter-spacing:.06em;opacity:.58;margin-bottom:4px}\n #ai-dang-cat-loi .compare-cell-a::before{content:"THƠ TRỮ TÌNH"}\n #ai-dang-cat-loi .compare-cell-b::before{content:"NHÂN VẬT TRỮ TÌNH"}\n #ai-dang-cat-loi .compare-cell{display:block}
+ #ai-dang-cat-loi .compare-cell::before{display:block;font:700 9px "Roboto Mono";letter-spacing:.06em;opacity:.58;margin-bottom:4px}
+ #ai-dang-cat-loi .compare-cell-a::before{content:"THƠ TRỮ TÌNH"}
+ #ai-dang-cat-loi .compare-cell-b::before{content:"NHÂN VẬT TRỮ TÌNH"}
+ #ai-dang-cat-loi .compare-cell{display:block}
  #ai-dang-cat-loi .compare-footnote{position:static;margin-top:12px;max-width:none;text-align:left}
 }
 @media(prefers-reduced-motion:reduce){
- #ai-dang-cat-loi .compare-card.is-zoomed{animation:none!important;transform:scale(1)}
+ #ai-dang-cat-loi .compare-card-a.is-zoomed,#ai-dang-cat-loi .compare-cell-a.is-zoomed,#ai-dang-cat-loi .compare-card-b.is-zoomed,#ai-dang-cat-loi .compare-cell-b.is-zoomed{animation:none!important;transform:none!important;opacity:1}
 }
 
 </style>
@@ -526,7 +537,7 @@ function show(n){
  if(target===current||isTurning)return;
  isTurning=true;
  const oldSlide=slides[current],newSlide=slides[target];
- if(oldSlide.id==='ai-dang-cat-loi')cancelCompareWait();
+ if(oldSlide.id==='ai-dang-cat-loi'){cancelCompareWait();resetCompareAnimation();}
  const direction=target>current?'turning-next':'turning-prev';
  newSlide.classList.add('active','turning',direction);
  current=target;
@@ -546,15 +557,23 @@ function show(n){
  window.setTimeout(finish,1650);
 }
 let compareWaitTimer=null,compareHasPlayed=false;
-function cancelCompareWait(){if(compareWaitTimer!==null){clearTimeout(compareWaitTimer);compareWaitTimer=null}}
+function cancelCompareWait(){
+ if(compareWaitTimer!==null){clearTimeout(compareWaitTimer);compareWaitTimer=null}
+}
+function resetCompareAnimation(){
+ const section=document.getElementById('ai-dang-cat-loi');
+ if(section)section.querySelectorAll('.compare-card-a,.compare-cell-a,.compare-card-b,.compare-cell-b').forEach(el=>el.classList.remove('is-zoomed'));
+}
 function scheduleCompareReveal(){
  const section=document.getElementById('ai-dang-cat-loi');
  if(!section||compareHasPlayed)return;
  cancelCompareWait();
+ // PowerPoint-style "After Previous": wait one second after the slide has arrived.
  compareWaitTimer=window.setTimeout(()=>{
   compareWaitTimer=null;
   if(current!==slides.indexOf(section))return;
-  section.querySelectorAll('.compare-card').forEach(card=>card.classList.add('is-zoomed'));
+  section.querySelectorAll('.compare-card-a,.compare-cell-a').forEach(el=>el.classList.add('is-zoomed'));
+  section.querySelectorAll('.compare-card-b,.compare-cell-b').forEach(el=>el.classList.add('is-zoomed'));
   compareHasPlayed=true;
  },1000);
 }
@@ -562,7 +581,7 @@ document.getElementById('compareReset')?.addEventListener('click',()=>{
  const section=document.getElementById('ai-dang-cat-loi');
  if(!section)return;
  cancelCompareWait();compareHasPlayed=false;
- section.querySelectorAll('.compare-card').forEach(card=>card.classList.remove('is-zoomed'));
+ resetCompareAnimation();
  if(current===slides.indexOf(section))scheduleCompareReveal();
 });
 function next(){show(current+1)}function prev(){show(current-1)}
