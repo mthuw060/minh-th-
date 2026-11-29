@@ -235,9 +235,9 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 
 
 /* Slide 2: the supplied Tho Duyen artwork replaces the generic landscape. */
-#tho-la-gi .poem-art-wrap{position:relative;justify-self:center;width:min(78%,360px);margin:0 auto}
+#tho-la-gi .poem-art-wrap{position:relative;justify-self:center;width:min(74%,300px);margin:0 auto}
 #tho-la-gi .poem-art-frame{margin:0;padding:9px;background:#fffdf7;border:1px solid #29292920;box-shadow:7px 9px 0 #29292918;transform:rotate(2deg)}
-#tho-la-gi .poem-art-frame img{display:block;width:100%;height:clamp(220px,34vw,390px);object-fit:cover;object-position:center 34%}
+#tho-la-gi .poem-art-frame img{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;background:#f6f0e5}
 #tho-la-gi .poem-art-caption{position:absolute;right:-12px;bottom:-16px;font-size:clamp(9px,.9vw,12px);transform:rotate(-3deg)}
 /* Slide 3: consistent comparison criteria, with responsive vertical stacking. */
 #ai-dang-cat-loi.compare-slide{padding-top:3.5%;padding-bottom:3.2%}
@@ -257,12 +257,12 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 #ai-dang-cat-loi .compare-reset{margin-top:12px;border:1.5px solid #292929;background:#fffdf7;padding:8px 13px;box-shadow:3px 3px 0 #29292918;font:800 10px "Roboto Mono";letter-spacing:.05em;cursor:pointer}
 #ai-dang-cat-loi .compare-reset:hover{background:var(--yellow)}
 #ai-dang-cat-loi .compare-footnote{position:absolute;right:5%;bottom:4%;max-width:60%;text-align:right;font:700 clamp(8px,.8vw,11px) "Roboto Mono";letter-spacing:.04em;opacity:.65}
-#ai-dang-cat-loi .compare-card.is-zoomed{animation:compareZoom 1s cubic-bezier(.2,.8,.2,1) both}
+#ai-dang-cat-loi .compare-card.is-zoomed{animation:compareZoom 1s cubic-bezier(.2,.8,.2,1) both}\n#ai-dang-cat-loi .compare-card-b.is-zoomed{animation-delay:.5s}
 @keyframes compareZoom{0%{transform:scale(.96)}65%{transform:scale(1.035)}100%{transform:scale(1)}}
 @media(max-width:700px){
  #tho-la-gi .twoCol{grid-template-columns:1fr .8fr;gap:3%}
  #tho-la-gi .poem-art-wrap{width:94%}
- #tho-la-gi .poem-art-frame img{height:clamp(180px,43vw,260px)}
+ #tho-la-gi .poem-art-frame img{height:auto;max-height:340px}
  #ai-dang-cat-loi.compare-slide{overflow-y:auto}
  #ai-dang-cat-loi .compare-title{font-size:clamp(25px,6vw,38px)}
  #ai-dang-cat-loi .compare-table{display:block;margin-top:12px}
