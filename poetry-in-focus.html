@@ -152,36 +152,51 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 @media(prefers-reduced-motion:reduce){.interact-backdrop,.interact-paper,.interact-paper .interact-actions > button,.interact-paper .choice,.interact-paper .drag-token,.interact-paper .drop-zone{animation:none!important}}
 
 
-/* Reliable slide transition: starts off-screen, then drops into place.
-   This uses CSS transitions rather than animationend events. */
+/* Clean, reliable slide transition */
 .slide.turning{
+  display:block;
+  position:absolute;
+  left:50%;
+  top:50%;
   translate:none!important;
-  transform:translate(-50%,-150%) rotate(-1.5deg);
-  transition:none;
+  transform:translate(-50%,-150%) rotate(-1.2deg);
   z-index:15;
+  transition:none;
+  will-change:transform;
 }
-.slide.turning.turning-prev{transform:translate(-50%,50%) rotate(1.5deg)}
+.slide.turning.turning-prev{transform:translate(-50%,50%) rotate(1.2deg)}
 .slide.turning.drop-in{
-  transition:transform 1.5s cubic-bezier(.2,.78,.22,1);
+  transition:transform 1.45s cubic-bezier(.2,.78,.22,1);
   transform:translate(-50%,-50%) rotate(0);
 }
 .slide.turning-next,.slide.turning-prev{animation:none!important}
-.slide.turning::before{opacity:.35}
-@media(prefers-reduced-motion:reduce){
-  .slide.turning.drop-in{transition:transform .35s ease-out}
-}
-/* Keep decorative doodles behind readable slide content. */
-.slide .image-sticker,.slide .cutout,.slide .doodle,.slide .handline{z-index:1!important}
-.slide .halftone{z-index:0!important}
-.slide > *:not(.sparkle-layer):not(.image-sticker):not(.cutout):not(.doodle):not(.handline):not(.halftone){
-  position:relative;
-  z-index:2;
-}
-.slide > .photo{z-index:1}
-.slide > .explore-btn{z-index:30}
-.slide .twoCol{min-width:0}
-.slide .twoCol > *{min-width:0}
+.slide.turning::before{opacity:.22}
+@media(prefers-reduced-motion:reduce){.slide.turning.drop-in{transition:transform .25s ease-out}}
 
+/* Readability reset: decorative floating art must never cover lesson text.
+   Keep the photo collages and paper cards; remove only loose overlay doodles. */
+.slide .image-sticker,
+.slide .cutout,
+.slide .doodle,
+.slide .handline,
+.slide .halftone{display:none!important}
+
+/* Keep each slide's original positioning intact. Do not override inline
+   absolute positioning: it is used by the collage and title compositions. */
+.slide .twoCol,
+.slide .twoCol>*{min-width:0}
+.slide .paperNote{overflow-wrap:anywhere}
+.slide .photo{isolation:isolate}
+
+/* Slide 8: compact the two stacked rhyme cards so both fit on the page. */
+.slide:nth-child(8) .twoCol{margin-top:1.5%!important;gap:3%;align-items:center}
+.slide:nth-child(8) .stack{gap:9px}
+.slide:nth-child(8) .paperNote{padding:10px 14px}
+.slide:nth-child(8) .paperNote .body{font-size:clamp(12px,1.2vw,17px);line-height:1.35}
+.slide:nth-child(8) .paperNote .marker{font-size:clamp(17px,2vw,28px)!important}
+.slide:nth-child(8) .twoCol>div:last-child>div:first-child{padding:15px 18px!important}
+.slide:nth-child(8) .twoCol>div:last-child>div:first-child .marker{font-size:clamp(20px,2.4vw,34px)!important}
+.slide:nth-child(8) .twoCol>div:last-child>p{font-size:clamp(17px,2vw,28px)!important;text-align:center!important}
 </style>
 </head>
 <body>
