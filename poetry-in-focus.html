@@ -216,6 +216,23 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
 .toc-link[aria-current="location"] .toc-no{opacity:.9}
 @media(max-width:600px){.toc-panel{padding:18px}.toc-link{padding:10px;font-size:12px}}
 
+
+/* Slide 2: expandable concept notes */
+#tho-la-gi .concept-accordions{display:grid;gap:9px;margin-top:14px;width:min(100%,560px)}
+#tho-la-gi .concept-group{border:1.5px solid #29292930;background:#fffdf7;box-shadow:3px 4px 0 #29292912}
+#tho-la-gi .concept-trigger{width:100%;display:flex;align-items:center;gap:12px;padding:10px 13px;border:0;background:var(--yellow);color:#292929;text-align:left;cursor:pointer;font:800 clamp(12px,1.25vw,16px) "Roboto Mono";letter-spacing:.04em}
+#tho-la-gi .concept-trigger.blue{background:var(--blue);color:#fff}
+#tho-la-gi .concept-trigger.coral{background:var(--coral)}
+#tho-la-gi .concept-trigger:focus-visible{outline:3px solid #292929;outline-offset:3px}
+#tho-la-gi .concept-index{font-size:11px;opacity:.75}
+#tho-la-gi .concept-name{flex:1}
+#tho-la-gi .concept-plus{font:700 23px/1 "Be Vietnam Pro";transition:transform .2s}
+#tho-la-gi .concept-trigger[aria-expanded="true"] .concept-plus{transform:rotate(45deg)}
+#tho-la-gi .concept-detail{padding:12px 15px 14px;background:#fffdf7;color:#292929;font-size:clamp(13px,1.25vw,16px);line-height:1.55}
+#tho-la-gi .concept-detail p{margin:0}
+#tho-la-gi .concept-detail[hidden]{display:none}
+@media(max-width:700px){#tho-la-gi .concept-accordions{gap:7px}#tho-la-gi .concept-trigger{padding:9px 11px}}
+
 </style>
 </head>
 <body>
@@ -246,7 +263,20 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
     <div class="stack">
       <h2 style="font-size:clamp(38px,6.3vw,92px)">THƠ<br><span class="serif" style="font-style:italic;color:var(--blue)">là gì?</span></h2>
       <div class="paperNote body">Thơ là hình thức ngôn ngữ theo thi luật, nhịp điệu nhằm diễn tả những tình cảm, cảm xúc mãnh liệt của con người.</div>
-      <div class="row" style="flex-wrap:wrap"><span class="tag">THI LUẬT</span><span class="tag" style="background:var(--blue);color:white;transform:rotate(2deg)">NHỊP ĐIỆU</span><span class="tag" style="background:var(--coral)">CẢM XÚC</span></div>
+      <div class="concept-accordions" aria-label="Các yếu tố trong khái niệm thơ">
+        <section class="concept-group">
+          <button class="concept-trigger" type="button" aria-expanded="false" aria-controls="concept-thi-luat"><span class="concept-index">01</span><span class="concept-name">THI LUẬT</span><span class="concept-plus" aria-hidden="true">+</span></button>
+          <div class="concept-detail" id="concept-thi-luat" hidden><p>Những quy tắc về cách tổ chức bài thơ, như số câu, số tiếng, cách gieo vần và ngắt nhịp.</p></div>
+        </section>
+        <section class="concept-group">
+          <button class="concept-trigger blue" type="button" aria-expanded="false" aria-controls="concept-nhip-dieu"><span class="concept-index">02</span><span class="concept-name">NHỊP ĐIỆU</span><span class="concept-plus" aria-hidden="true">+</span></button>
+          <div class="concept-detail" id="concept-nhip-dieu" hidden><p>Cách ngắt, nghỉ và phối hợp âm thanh trong thơ, tạo nên nhạc tính và góp phần thể hiện cảm xúc.</p></div>
+        </section>
+        <section class="concept-group">
+          <button class="concept-trigger coral" type="button" aria-expanded="false" aria-controls="concept-cam-xuc"><span class="concept-index">03</span><span class="concept-name">CẢM XÚC</span><span class="concept-plus" aria-hidden="true">+</span></button>
+          <div class="concept-detail" id="concept-cam-xuc" hidden><p>Những rung động, tình cảm và tâm trạng được thể hiện, gửi gắm qua bài thơ.</p></div>
+        </section>
+      </div>
     </div>
     <div style="position:relative">
       <div class="photo" style="height:260px;transform:rotate(3deg);border:7px solid var(--white)"><span class="sun"></span><span class="hill"></span><span class="hill two"></span></div>
@@ -257,7 +287,7 @@ h1,h2,h3,p{margin:0}h1{font:900 clamp(42px,7.5vw,112px)/.88 "Be Vietnam Pro";let
   <span class="doodle" style="left:47%;bottom:8%">〰</span>
 <span class="cutout big greenInk" style="right:4%;top:12%;transform:rotate(12deg)">✿</span><span class="cutout mid blueInk" style="right:13%;bottom:10%;transform:rotate(-8deg)">✧</span><span class="handline" style="left:6%;bottom:7%">words have wings ↗</span>
 <span class="image-sticker" aria-hidden="true" style="position:absolute;right:1.2%;top:1.2%;left:auto;bottom:auto;transform:rotate(9deg)">🍓</span><span class="image-sticker small" aria-hidden="true" style="position:absolute;left:1.2%;bottom:1.2%;right:auto;top:auto;transform:rotate(-9deg)">⭐</span>
-<button class="explore-btn" data-slide="2" type="button">TAP TO REVEAL</button>
+
 </section>
 <section id="ai-dang-cat-loi" class="slide sky">
   <div class="sparkle-layer" aria-hidden="true"></div>
@@ -509,6 +539,17 @@ function wireOrder(el,correct,initial){let placed={};function put(t,z){const slo
 function wireGroups(el,groups,cards){let placed={};function put(t,z){if(placed[t.dataset.value])return;placed[t.dataset.value]=z.dataset.group;z.querySelector('.zone-items').append(t);t.draggable=false}wireDrag(el,'.drag-token',put);el.querySelector('#checkForms').onclick=()=>{const ok=cards.every(c=>groups.find(g=>g.items.includes(c))?.name===placed[c]);el.querySelector('#formFeedback').className='feedback';el.querySelector('#formFeedback').textContent=ok?'Ghép chính xác tất cả!':'Có thẻ chưa đúng nhóm hoặc còn thiếu. Thử lại nhé.';if(ok&&sfxOn)ping(900,.14)};el.querySelector('#resetForms').onclick=()=>activities[7]()}
 function wireRhyme(el){let placed={};function put(t,z){placed[t.dataset.value]=z.dataset.rhyme;z.append(t);t.draggable=false}wireDrag(el,'.drag-token',put);el.querySelector('#checkRhyme').onclick=()=>{const ok=placed['mây / bay']==='VẦN CHÂN'&&placed['giữa / nhớ']==='VẦN LƯNG';el.querySelector('#rhymeFeedback').className='feedback';el.querySelector('#rhymeFeedback').textContent=ok?'Chính xác!':'Thử lại nhé. Hãy nhớ vị trí gieo vần trong dòng thơ.';if(ok&&sfxOn)ping(900,.14)};el.querySelector('#resetRhyme').onclick=()=>activities[8]()}
 show(0);
+
+document.querySelectorAll('#tho-la-gi .concept-trigger').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const expanded=button.getAttribute('aria-expanded')==='true';
+    const panel=document.getElementById(button.getAttribute('aria-controls'));
+    button.setAttribute('aria-expanded',String(!expanded));
+    panel.hidden=expanded;
+    if(sfxOn)ping(expanded?420:660,.055);
+  });
+});
+
 </script>
 </body>
 </html>
