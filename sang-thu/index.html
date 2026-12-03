@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6ead8">
+<meta name="description" content="Bài thuyết trình tương tác về bài thơ Sang thu của Hữu Thỉnh.">
+<title>Sang thu — Hữu Thỉnh | Poetry in Focus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{--paper:#fbf4e8;--paper2:#f4e8d4;--ink:#38251f;--muted:#70584b;--rust:#984b35;--terracotta:#c97951;--gold:#c49a50;--sage:#777c58;--line:#dfc7a8;--shadow:0 18px 55px #57351c18;--head:"Be Vietnam Pro","Segoe UI",sans-serif;--body:"Lora",Georgia,serif}
+*{box-sizing:border-box}html{background:#e8d9c3}body{margin:0;color:var(--ink);font-family:var(--body);font-size:25px;font-weight:400;line-height:1.65;background:radial-gradient(circle at 10% 10%,#f8edda 0,transparent 32%),linear-gradient(135deg,#ead9c1,#f3e8d7 52%,#e5d4bc);min-height:100vh}
+button{font:inherit}button:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+.deck{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:20px 18px 14px}
+.topline{width:min(1180px,100%);display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 13px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:4px 2px 14px}
+.brandmark{display:flex;align-items:center;gap:9px}.brandmark b{color:var(--rust)}
+.stage{width:min(1180px,100%);flex:1;display:grid;place-items:center;perspective:1200px}
+.slide{position:relative;width:100%;min-height:min(690px,calc(100svh - 120px));padding:clamp(28px,5vw,76px);border:1px solid #fff9;border-radius:28px;background:linear-gradient(145deg,#fffaf1f2,#f8efdfed);box-shadow:var(--shadow);overflow:hidden;display:none;isolation:isolate}
+.slide.active{display:flex;flex-direction:column;justify-content:center;animation:enter 1.5s cubic-bezier(.2,.72,.2,1) both}
+@keyframes enter{0%{opacity:0;transform:translateY(-38px) scale(.985);filter:blur(2px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.slide:before{content:"";position:absolute;inset:15px;border:1px solid #d9c19e;border-radius:20px;pointer-events:none;z-index:-1}
+.slide:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#d8a66c20;right:-100px;top:-110px;z-index:-1}
+.kicker{font:700 13px var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--rust);margin:0 0 18px}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.2;color:var(--rust);overflow-wrap:anywhere;margin:0 0 20px}
+h1{font-size:clamp(38px,5vw,62px);letter-spacing:-.04em}h2{font-size:clamp(32px,4vw,42px)}h3{font-size:clamp(25px,3vw,30px);color:var(--sage)}
+p{margin:0 0 18px}strong{color:var(--rust)}.sub{font:500 20px/1.6 var(--head);color:var(--muted)}
+.cover{background:linear-gradient(125deg,#fff9ec 0%,#f5e6cd 60%,#eed9bf 100%)}.cover h1{font-size:clamp(58px,10vw,112px);line-height:1.02;max-width:800px;color:#793d2e;margin:8px 0 24px}.cover .author{font:italic 28px var(--body);color:#76513c;margin-bottom:26px}.cover .cover-note{max-width:650px;color:#674d3d}
+.sticker{position:absolute;font-family:var(--head);font-weight:700;display:grid;place-items:center;z-index:2;box-shadow:0 7px 16px #51321c18}
+.sticker.sun{right:11%;top:12%;width:92px;height:92px;border-radius:50%;background:#e7bd68;color:#704629;font-size:36px;transform:rotate(12deg)}
+.sticker.label{right:9%;bottom:14%;padding:12px 18px;background:#a65a42;color:#fff5e7;border-radius:7px;transform:rotate(-7deg);font-size:13px;letter-spacing:.08em}
+.leaf{position:absolute;color:#9b8a58;font-size:44px;opacity:.8}.leaf.a{left:8%;bottom:13%;transform:rotate(-30deg)}.leaf.b{right:28%;top:10%;transform:rotate(25deg)}
+.author-grid{display:grid;grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr);gap:34px;align-items:center}
+.photo-slot{min-height:310px;border:2px dashed #bd9166;border-radius:20px;background:linear-gradient(145deg,#f0dfc4,#e8d2b2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#76513c;font:600 16px/1.6 var(--head)}
+.photo-slot .camera{font-size:52px;margin-bottom:10px}.photo-slot small{font-weight:400;max-width:230px}
+.bio-note{background:#f4e7d3;border-left:5px solid var(--terracotta);padding:20px 24px;border-radius:0 16px 16px 0;font-size:19px;color:#60483a}
+.poem-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.45fr);gap:35px;align-items:center}
+.poem{font-size:clamp(22px,2.3vw,25px);line-height:1.8;white-space:pre-line;color:#392a22}
+.poem-mark{border-radius:18px;background:#f0e2ca;padding:24px;color:#79513b;font:600 15px/1.7 var(--head);transform:rotate(1.5deg)}
+.poem-mark b{display:block;font-size:32px;color:var(--rust);margin-bottom:7px}
+.analysis{border:2px dashed #c59c70;border-radius:22px;background:linear-gradient(135deg,#fff9ed,#f4e7d3);padding:clamp(25px,5vw,55px);min-height:290px;display:flex;flex-direction:column;justify-content:center}
+.analysis .empty-lines{display:grid;gap:15px;margin-top:22px}.analysis .empty-lines span{height:1px;background:#d9c5a8;width:100%}.analysis .empty-lines span:nth-child(2){width:87%}.analysis .empty-lines span:nth-child(3){width:72%}
+.quiz-intro{text-align:center;align-items:center;background:radial-gradient(circle at center,#f8edda,#f3e3ca 65%,#e9d4b8)}.quiz-intro h2{font-size:clamp(38px,6vw,64px);max-width:800px}.quiz-intro .big-icon{font-size:74px;margin:4px 0 18px}
+.question{max-width:850px}.question-number{display:inline-flex;padding:7px 14px;border-radius:999px;background:#ead7b9;color:#79513b;font:700 13px var(--head);letter-spacing:.12em;margin-bottom:20px}
+.question h2{font-size:clamp(29px,4vw,40px);line-height:1.35;color:#493026}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:24px}
+.option{border:1px solid #d8bd99;border-radius:14px;background:#fffaf1;padding:15px 18px;text-align:left;font:500 18px/1.5 var(--head);color:#49352a;cursor:pointer;transition:.2s}
+.option:hover{transform:translateY(-2px);background:#f4e6d0}.option.selected{border:2px solid var(--rust);background:#f1dfc8}.option.correct{border-color:#68764a;background:#edf0df}.option.wrong{border-color:#a64d3c;background:#f5e2d9}
+.feedback{min-height:36px;margin-top:18px;font:600 16px/1.5 var(--head);color:var(--sage)}
+.score-card{padding:24px;border-radius:20px;background:#f0e3cd;border:1px solid #dec7a6;max-width:650px}.score-card strong{font:700 44px var(--head)}
+.closing{text-align:center;align-items:center;background:linear-gradient(135deg,#f8edda,#f0dfc7 60%,#e7d0b3)}.closing h2{font-size:clamp(42px,6vw,70px)}.closing .thanks{font-size:26px;color:#60483a}.closing .ornament{font-size:54px;letter-spacing:.2em;margin:8px 0 20px}
+.controls{width:min(1180px,100%);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 2px 0;font-family:var(--head)}
+.control-group{display:flex;align-items:center;gap:9px}.control{border:1px solid #b99069;background:#fff8ed;color:#654532;border-radius:999px;padding:9px 16px;font:600 13px var(--head);cursor:pointer}.control.primary{background:#914b36;border-color:#914b36;color:#fff8ed}.control:disabled{opacity:.35;cursor:not-allowed}
+.counter{font:600 13px var(--head);color:#6d5546;min-width:72px;text-align:center}.progress{height:4px;width:min(1180px,100%);background:#d9c5a8;border-radius:9px;overflow:hidden;margin-top:5px}.progress i{display:block;height:100%;width:6.25%;background:var(--rust);transition:width .3s}
+.hint{font:500 12px var(--head);color:#7b6554}
+@media(max-width:720px){body{font-size:22px}.deck{padding:10px 9px}.topline{font-size:10px;padding:3px 3px 10px}.slide{min-height:calc(100svh - 120px);padding:30px 24px;border-radius:20px}.slide:before{inset:9px;border-radius:14px}.author-grid,.poem-layout{grid-template-columns:1fr;gap:20px}.photo-slot{min-height:190px}.poem-mark{display:none}.sticker.sun{width:65px;height:65px;font-size:26px;right:9%;top:8%}.sticker.label{right:8%;bottom:8%;font-size:11px}.options{grid-template-columns:1fr}.option{font-size:17px;padding:13px 15px}.controls{gap:6px}.control{padding:9px 12px;font-size:12px}.hint{display:none}.cover h1{font-size:clamp(54px,16vw,78px)}.leaf{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="deck">
+<header class="topline"><div class="brandmark"><b>POETRY IN FOCUS</b><span>✦</span><span>Sắc thu trong thơ</span></div><div id="topCount">01 / 16</div></header>
+<main class="stage" id="stage">
+<section class="slide cover active" data-slide="1" aria-label="Slide 1: Mở đầu">
+ <p class="kicker">Văn học · Thơ Việt Nam hiện đại</p><h1>Sang<br>thu</h1><p class="author">Hữu Thỉnh</p><p class="cover-note">Khoảnh khắc giao mùa dịu nhẹ — khi đất trời khẽ chuyển mình từ hạ sang thu.</p>
+ <span class="sticker sun">☼</span><span class="sticker label">A SEASON IN VERSE</span><span class="leaf a">❧</span><span class="leaf b">✳</span>
+</section>
+<section class="slide" data-slide="2" aria-label="Slide 2: Tác giả">
+ <p class="kicker">02 · Chân dung tác giả</p><h2>Đôi nét về Hữu Thỉnh</h2>
+ <div class="author-grid"><div class="photo-slot"><span class="camera">📷</span><strong>KHU VỰC ẢNH TÁC GIẢ</strong><small>Để trống chờ ảnh Hữu Thỉnh mà bạn sẽ gửi sau</small></div>
+ <div><p><strong>Hữu Thỉnh</strong> là nhà thơ trưởng thành trong thời kỳ kháng chiến chống Mỹ. Thơ ông thường hướng về con người, cuộc sống và vẻ đẹp bình dị của thiên nhiên, quê hương.</p><p>Thơ Hữu Thỉnh có giọng điệu chân thành, giàu suy tư; hình ảnh gần gũi nhưng gợi nhiều liên tưởng.</p><div class="bio-note">Trong <em>Sang thu</em>, cảm nhận tinh tế trước thiên nhiên được thể hiện qua những tín hiệu rất khẽ của thời khắc giao mùa.</div></div></div>
+</section>
+<section class="slide" data-slide="3" aria-label="Slide 3: Khổ thơ thứ nhất">
+ <p class="kicker">03 · Văn bản · Khổ 1</p><h2>Tín hiệu đầu tiên của mùa thu</h2><div class="poem-layout"><div class="poem">Bỗng nhận ra hương ổi
+Phả vào trong gió se
+Sương chùng chình qua ngõ
+Hình như thu đã về</div><aside class="poem-mark"><b>01</b>Khổ thơ mở ra bằng những cảm nhận tinh tế qua khứu giác, xúc giác và thị giác.</aside></div>
+</section>
+<section class="slide" data-slide="4" aria-label="Slide 4: Phân tích khổ 1">
+ <p class="kicker">04 · Không gian phân tích</p><h2>Phân tích khổ thơ thứ nhất</h2><div class="analysis"><p class="sub">KHU VỰC NỘI DUNG ĐỂ TRỐNG</p><h3>Chờ phần phân tích bạn gửi</h3><p>Khung này đã được tạo sẵn để bổ sung luận điểm, dẫn chứng và nhận xét sau.</p><div class="empty-lines"><span></span><span></span><span></span></div></div>
+</section>
+<section class="slide" data-slide="5" aria-label="Slide 5: Khổ thơ thứ hai">
+ <p class="kicker">05 · Văn bản · Khổ 2</p><h2>Không gian chuyển mùa</h2><div class="poem-layout"><div class="poem">Sông được lúc dềnh dàng
+Chim bắt đầu vội vã
+Có đám mây mùa hạ
+Vắt nửa mình sang thu</div><aside class="poem-mark"><b>02</b>Bức tranh thiên nhiên có sự vận động đối lập, gợi nhịp chuyển mùa rõ nét hơn.</aside></div>
+</section>
+<section class="slide" data-slide="6" aria-label="Slide 6: Phân tích khổ 2">
+ <p class="kicker">06 · Không gian phân tích</p><h2>Phân tích khổ thơ thứ hai</h2><div class="analysis"><p class="sub">KHU VỰC NỘI DUNG ĐỂ TRỐNG</p><h3>Chờ phần phân tích bạn gửi</h3><p>Khung này đã được tạo sẵn để bổ sung luận điểm, dẫn chứng và nhận xét sau.</p><div class="empty-lines"><span></span><span></span><span></span></div></div>
+</section>
+<section class="slide" data-slide="7" aria-label="Slide 7: Khổ thơ thứ ba">
+ <p class="kicker">07 · Văn bản · Khổ 3</p><h2>Suy ngẫm trong khoảnh khắc giao mùa</h2><div class="poem-layout"><div class="poem">Vẫn còn bao nhiêu nắng
+Đã vơi dần cơn mưa
+Sấm cũng bớt bất ngờ
+Trên hàng cây đứng tuổi.</div><aside class="poem-mark"><b>03</b>Từ biến chuyển của thiên nhiên, bài thơ mở ra những suy ngẫm sâu xa về cuộc đời.</aside></div>
+</section>
+<section class="slide" data-slide="8" aria-label="Slide 8: Phân tích khổ 3">
+ <p class="kicker">08 · Không gian phân tích</p><h2>Phân tích khổ thơ thứ ba</h2><div class="analysis"><p class="sub">KHU VỰC NỘI DUNG ĐỂ TRỐNG</p><h3>Chờ phần phân tích bạn gửi</h3><p>Khung này đã được tạo sẵn để bổ sung luận điểm, dẫn chứng và nhận xét sau.</p><div class="empty-lines"><span></span><span></span><span></span></div></div>
+</section>
+<section class="slide quiz-intro" data-slide="9" aria-label="Slide 9: Cùng ôn tập">
+ <p class="kicker">09 · Một chút thử thách</p><div class="big-icon">🍂</div><h2>Cùng ôn tập lại với mình nhé!</h2><p class="sub">5 câu hỏi ngắn để xem chúng ta đã khám phá bài thơ đến đâu.</p><span class="sticker label">READY?</span>
+</section>
+<section class="slide" data-slide="10" data-question="0" aria-label="Slide 10: Câu hỏi 1"><div class="question"><span class="question-number">CÂU HỎI 01 / 05</span><h2>Tác giả của bài thơ <em>Sang thu</em> là ai?</h2><div class="options"><button class="option" data-answer="0">A. Hữu Thỉnh</button><button class="option" data-answer="1">B. Xuân Diệu</button><button class="option" data-answer="2">C. Huy Cận</button><button class="option" data-answer="3">D. Chính Hữu</button></div><p class="feedback" aria-live="polite"></p></div></section>
+<section class="slide" data-slide="11" data-question="1" aria-label="Slide 11: Câu hỏi 2"><div class="question"><span class="question-number">CÂU HỎI 02 / 05</span><h2>Tín hiệu đầu tiên báo thu về trong khổ thơ thứ nhất là gì?</h2><div class="options"><button class="option" data-answer="0">A. Tiếng chim</button><button class="option" data-answer="1">B. Hương ổi</button><button class="option" data-answer="2">C. Lá vàng</button><button class="option" data-answer="3">D. Cơn mưa</button></div><p class="feedback" aria-live="polite"></p></div></section>
+<section class="slide" data-slide="12" data-question="2" aria-label="Slide 12: Câu hỏi 3"><div class="question"><span class="question-number">CÂU HỎI 03 / 05</span><h2>Hình ảnh nào gợi sự giao thoa giữa mùa hạ và mùa thu?</h2><div class="options"><button class="option" data-answer="0">A. Sương chùng chình qua ngõ</button><button class="option" data-answer="1">B. Chim bắt đầu vội vã</button><button class="option" data-answer="2">C. Đám mây mùa hạ vắt nửa mình sang thu</button><button class="option" data-answer="3">D. Hương ổi phả vào gió se</button></div><p class="feedback" aria-live="polite"></p></div></section>
+<section class="slide" data-slide="13" data-question="3" aria-label="Slide 13: Câu hỏi 4"><div class="question"><span class="question-number">CÂU HỎI 04 / 05</span><h2>Từ láy “chùng chình” trong câu thơ gợi điều gì?</h2><div class="options"><button class="option" data-answer="0">A. Sự chuyển động nhanh, mạnh</button><button class="option" data-answer="1">B. Sự vội vàng, hấp tấp</button><button class="option" data-answer="2">C. Sự chậm rãi, như còn lưu luyến</button><button class="option" data-answer="3">D. Sự dữ dội của thiên nhiên</button></div><p class="feedback" aria-live="polite"></p></div></section>
+<section class="slide" data-slide="14" data-question="4" aria-label="Slide 14: Câu hỏi 5"><div class="question"><span class="question-number">CÂU HỎI 05 / 05</span><h2>Ở khổ thơ cuối, hình ảnh “sấm” và “hàng cây đứng tuổi” còn gợi liên tưởng nào?</h2><div class="options"><button class="option" data-answer="0">A. Sự thay đổi của thời tiết בלבד</button><button class="option" data-answer="1">B. Những biến động và trải nghiệm của đời người</button><button class="option" data-answer="2">C. Niềm vui tuổi thơ</button><button class="option" data-answer="3">D. Một cơn bão mùa hè</button></div><p class="feedback" aria-live="polite"></p></div></section>
+<section class="slide" data-slide="15" aria-label="Slide 15: Tổng kết ôn tập"><p class="kicker">15 · Khép lại phần ôn tập</p><h2>Kết quả của chúng ta</h2><div class="score-card"><p class="sub">Số câu trả lời đúng</p><strong id="score">0 / 5</strong><p id="scoreNote">Hãy hoàn thành các câu hỏi để xem kết quả nhé.</p></div><p class="sub" style="margin-top:22px">Đáp án: 1A · 2B · 3C · 4C · 5B</p></section>
+<section class="slide closing" data-slide="16" aria-label="Slide 16: Cảm ơn"><p class="kicker">16 · The end</p><div class="ornament">✦ 🍁 ✦</div><h2>Cảm ơn đã lắng nghe!</h2><p class="thanks">Mong rằng chúng ta đã cùng cảm nhận được vẻ đẹp dịu dàng của khoảnh khắc sang thu.</p><p class="sub">Hữu Thỉnh · Sang thu</p><span class="sticker label">THANK YOU ♡</span></section>
+</main>
+<nav class="controls" aria-label="Điều khiển trình chiếu"><div class="control-group"><button class="control" id="prev" type="button" disabled>← Trước</button><button class="control primary" id="next" type="button">Tiếp theo →</button></div><div class="control-group"><span class="hint">Bấm nền / ← → để chuyển</span><span class="counter" id="counter">01 / 16</span><button class="control" id="full" type="button" aria-label="Toàn màn hình">⛶</button></div></nav>
+<div class="progress"><i id="bar"></i></div>
+</div>
+<script>
+(()=>{const slides=[...document.querySelectorAll('.slide')],prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter'),topCount=document.getElementById('topCount'),bar=document.getElementById('bar'),stage=document.getElementById('stage');let current=0;const answers=[0,1,2,2,1],picked={};function render(){slides.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',String(i!==current))});let n=String(current+1).padStart(2,'0')+' / '+slides.length;counter.textContent=n;topCount.textContent=n;bar.style.width=((current+1)/slides.length*100)+'%';prev.disabled=current===0;next.disabled=current===slides.length-1;next.textContent=current===slides.length-1?'Đã hết slide':'Tiếp theo →';if(current===14)updateScore()}function go(d){const n=Math.max(0,Math.min(slides.length-1,current+d));if(n===current)return;current=n;render()}prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1));slides.forEach((slide,i)=>slide.addEventListener('click',e=>{if(i!==current)return;if(e.target.closest('button,a,input,textarea,select,.option'))return;go(1)}));document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){if(e.target.closest('button'))return;e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}if(e.key==='Home'){current=0;render()}if(e.key==='End'){current=slides.length-1;render()}});let startX=0;stage.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});stage.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>65)go(dx<0?1:-1)},{passive:true});document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});document.querySelectorAll('[data-question]').forEach(slide=>slide.querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>{const q=Number(slide.dataset.question),a=Number(btn.dataset.answer);if(picked[q]!==undefined)return;picked[q]=a;const right=a===answers[q];btn.classList.add(right?'correct':'wrong');slide.querySelectorAll('.option').forEach((b)=>{b.disabled=true;if(Number(b.dataset.answer)===answers[q])b.classList.add('correct')});slide.querySelector('.feedback').textContent=right?'Chính xác! Bạn chọn đúng rồi.':'Chưa chính xác. Đáp án đúng đã được đánh dấu màu xanh.';})));function updateScore(){let count=answers.filter((a,i)=>picked[i]===a).length;document.getElementById('score').textContent=count+' / 5';document.getElementById('scoreNote').textContent=Object.keys(picked).length===5?'Bạn đã hoàn thành phần ôn tập. Cảm ơn đã tham gia!':'Bạn đã trả lời '+Object.keys(picked).length+' / 5 câu. Có thể quay lại các câu hỏi để hoàn thành.'}render()})();
+</script>
+</body></html>
