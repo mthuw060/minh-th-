@@ -14,15 +14,15 @@
 *{box-sizing:border-box}html{background:#e8d9c3}body{margin:0;color:var(--ink);font-family:var(--body);font-size:25px;font-weight:400;line-height:1.65;background:radial-gradient(circle at 10% 10%,#f8edda 0,transparent 32%),linear-gradient(135deg,#ead9c1,#f3e8d7 52%,#e5d4bc);min-height:100vh}
 button{font:inherit}
 #leaf-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.tree-background{position:fixed;right:max(calc((100vw - 1180px)/2 + 24px), 4vw);top:50%;bottom:auto;transform:translateY(-50%);width:min(18vw,210px);height:min(38vh,310px);z-index:0;pointer-events:none;opacity:.78;filter:drop-shadow(0 12px 12px #57351c18)}.tree-background svg{display:block;width:100%;height:100%;overflow:visible}@media(max-width:720px){.tree-background{right:4px;top:50%;bottom:auto;transform:translateY(-50%);width:105px;height:175px;opacity:.38}}
+.tree-background{position:absolute;right:0;top:50%;bottom:auto;transform:translateY(-50%);width:min(18vw,210px);height:min(38vh,310px);z-index:0;pointer-events:none;opacity:.78;filter:drop-shadow(0 12px 12px #57351c18)}.tree-background svg{display:block;width:100%;height:100%;overflow:visible}@media(max-width:720px){.tree-background{right:0;top:50%;bottom:auto;transform:translateY(-50%);width:105px;height:175px;opacity:.38}}
 .falling-leaf{position:absolute;top:-12vh;left:var(--x);display:block;font-family:serif;font-size:var(--size);line-height:1;opacity:0.88;text-shadow:0 2px 4px #5b3b2130;animation:leaf-fall var(--duration) linear var(--delay) infinite;will-change:transform,opacity}
 @keyframes leaf-fall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}8%{opacity:var(--opacity)}25%{transform:translate3d(var(--drift),25vh,0) rotate(100deg)}50%{transform:translate3d(var(--drift-back),55vh,0) rotate(220deg)}75%{transform:translate3d(var(--drift),82vh,0) rotate(300deg)}92%{opacity:var(--opacity)}100%{transform:translate3d(var(--drift-end),112vh,0) rotate(420deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.falling-leaf{animation-duration:22s!important}}button:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
 .deck{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:20px 18px 14px}
 .topline{width:min(1180px,100%);display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 13px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:4px 2px 14px}
 .brandmark{display:flex;align-items:center;gap:9px}.brandmark b{color:var(--rust)}
-.stage{width:min(1180px,100%);flex:1;display:grid;place-items:center;perspective:1200px}
-.slide{position:relative;width:100%;min-height:min(690px,calc(100svh - 120px));padding:clamp(28px,5vw,76px);border:1px solid #fff9;border-radius:28px;background:linear-gradient(145deg,#fffaf1d9,#f8efdfd9);box-shadow:var(--shadow);overflow:hidden;display:none;isolation:isolate}
+.stage{position:relative;isolation:isolate;width:min(1180px,100%);flex:1;display:grid;place-items:center;perspective:1200px}
+.slide{position:relative;z-index:1;width:100%;min-height:min(690px,calc(100svh - 120px));padding:clamp(28px,5vw,76px);border:1px solid #fff9;border-radius:28px;background:linear-gradient(145deg,#fffaf1d9,#f8efdfd9);box-shadow:var(--shadow);overflow:hidden;display:none;isolation:isolate}
 .slide.active{display:flex;flex-direction:column;justify-content:center;transform-origin:50% 35%;animation:enter 1.5s cubic-bezier(.22,.68,.2,1) both}
 @keyframes enter{0%{opacity:0;transform:perspective(1100px) translateY(-54px) scale(.965) rotateX(2deg);filter:blur(5px)}38%{opacity:.72;filter:blur(1.5px)}72%{transform:perspective(1100px) translateY(5px) scale(1.003) rotateX(0);filter:blur(0)}100%{opacity:1;transform:perspective(1100px) translateY(0) scale(1) rotateX(0);filter:blur(0)}}
 .slide:before{content:"";position:absolute;inset:15px;border:1px solid #d9c19e;border-radius:20px;pointer-events:none;z-index:-1}
@@ -65,7 +65,6 @@ p{margin:0 0 18px}strong{color:var(--rust)}.sub{font:500 20px/1.6 var(--head);co
 </head>
 <body>
 <div id="leaf-layer" aria-hidden="true"></div>
-<div class="tree-background" aria-hidden="true">
 <svg viewBox="0 0 440 650" xmlns="http://www.w3.org/2000/svg">
  <defs>
   <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#67402d"/><stop offset=".48" stop-color="#986044"/><stop offset="1" stop-color="#573525"/></linearGradient>
@@ -94,9 +93,9 @@ p{margin:0 0 18px}strong{color:var(--rust)}.sub{font:500 20px/1.6 var(--head);co
  <g fill="#a65c3e" opacity=".8"><path d="M49 91q20-26 39-2-19 29-39 2"/><path d="M353 69q24-21 38 6-23 24-38-6"/><path d="M91 390q20-25 38 0-19 24-38 0"/></g>
 </svg>
 </div>
-<div class="deck">
 <header class="topline"><div class="brandmark"><b>POETRY IN FOCUS</b><span>✦</span><span>Sắc thu trong thơ</span></div><div id="topCount">01 / 16</div></header>
 <main class="stage" id="stage">
+<div class="tree-background" aria-hidden="true">
 <section class="slide cover active" data-slide="1" aria-label="Slide 1: Mở đầu">
  <p class="kicker">Văn học · Thơ Việt Nam hiện đại</p><h1>Sang<br>thu</h1><p class="author">Hữu Thỉnh</p><p class="cover-note">Khoảnh khắc giao mùa dịu nhẹ — khi đất trời khẽ chuyển mình từ hạ sang thu.</p>
  <span class="sticker sun">☼</span><span class="sticker label">A SEASON IN VERSE</span><span class="leaf a">❧</span><span class="leaf b">✳</span>
