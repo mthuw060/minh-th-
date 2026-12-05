@@ -91,6 +91,8 @@ p{margin:0 0 18px}strong{color:var(--rust)}.sub{font:500 20px/1.6 var(--head);co
 @keyframes paper-fall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate3d(var(--drift),115vh,0) rotate(720deg);opacity:0}}
 .quiz-reaction.wrong-reaction .quiz-reaction-card{transform:scale(1.05)}
 @media(prefers-reduced-motion:reduce){.quiz-reaction,.quiz-reaction-card,.confetti-side,.quiz-reaction .rain span{animation:none!important;transition:none!important}.quiz-reaction.show{opacity:1}}
+/* Chỉ giữ nút toàn màn hình; ẩn mọi nút điều hướng slide cũ nếu còn sót */
+.controls button:not(#full){display:none!important;}
 </style>
 </head>
 <body>
