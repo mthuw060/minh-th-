@@ -13,16 +13,15 @@
 :root{--paper:#fbf4e8;--paper2:#f4e8d4;--ink:#38251f;--muted:#70584b;--rust:#984b35;--terracotta:#c97951;--gold:#c49a50;--sage:#777c58;--line:#dfc7a8;--shadow:0 18px 55px #57351c18;--head:"Be Vietnam Pro","Segoe UI",sans-serif;--body:"Lora",Georgia,serif}
 *{box-sizing:border-box}html{background:#e8d9c3}body{margin:0;color:var(--ink);font-family:var(--body);font-size:25px;font-weight:400;line-height:1.65;background:radial-gradient(circle at 10% 10%,#f8edda 0,transparent 32%),linear-gradient(135deg,#ead9c1,#f3e8d7 52%,#e5d4bc);min-height:100vh}
 button{font:inherit}
-#leaf-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.tree-background{position:absolute;right:0;top:50%;bottom:auto;transform:translateY(-50%);width:min(18vw,210px);height:min(38vh,310px);z-index:0;pointer-events:none;opacity:.78;filter:drop-shadow(0 12px 12px #57351c18)}.tree-background svg{display:block;width:100%;height:100%;overflow:visible}@media(max-width:720px){.tree-background{right:0;top:50%;bottom:auto;transform:translateY(-50%);width:105px;height:175px;opacity:.38}}
+#leaf-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}\n.tree-background{position:fixed;right:0;bottom:0;width:min(18vw,210px);height:min(38vh,310px);z-index:0;pointer-events:none;opacity:.78;filter:drop-shadow(0 12px 12px #57351c18)}.tree-background svg{display:block;width:100%;height:100%;overflow:visible}@media(max-width:720px){.tree-background{right:0;width:105px;height:175px;opacity:.38}}
 .falling-leaf{position:absolute;top:-12vh;left:var(--x);display:block;font-family:serif;font-size:var(--size);line-height:1;opacity:0.88;text-shadow:0 2px 4px #5b3b2130;animation:leaf-fall var(--duration) linear var(--delay) infinite;will-change:transform,opacity}
 @keyframes leaf-fall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}8%{opacity:var(--opacity)}25%{transform:translate3d(var(--drift),25vh,0) rotate(100deg)}50%{transform:translate3d(var(--drift-back),55vh,0) rotate(220deg)}75%{transform:translate3d(var(--drift),82vh,0) rotate(300deg)}92%{opacity:var(--opacity)}100%{transform:translate3d(var(--drift-end),112vh,0) rotate(420deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.falling-leaf{animation-duration:22s!important}}button:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
 .deck{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:20px 18px 14px}
 .topline{width:min(1180px,100%);display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 13px var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:4px 2px 14px}
 .brandmark{display:flex;align-items:center;gap:9px}.brandmark b{color:var(--rust)}
-.stage{position:relative;isolation:isolate;width:min(1180px,100%);flex:1;display:grid;place-items:center;perspective:1200px}
-.slide{position:relative;z-index:1;width:100%;min-height:min(690px,calc(100svh - 120px));padding:clamp(28px,5vw,76px);border:1px solid #fff9;border-radius:28px;background:linear-gradient(145deg,#fffaf1d9,#f8efdfd9);box-shadow:var(--shadow);overflow:hidden;display:none;isolation:isolate}
+.stage{width:min(1180px,100%);flex:1;display:grid;place-items:center;perspective:1200px}
+.slide{position:relative;width:100%;min-height:min(690px,calc(100svh - 120px));padding:clamp(28px,5vw,76px);border:1px solid #fff9;border-radius:28px;background:linear-gradient(145deg,#fffaf1d9,#f8efdfd9);box-shadow:var(--shadow);overflow:hidden;display:none;isolation:isolate}
 .slide.active{display:flex;flex-direction:column;justify-content:center;transform-origin:50% 35%;animation:enter 1.5s cubic-bezier(.22,.68,.2,1) both}
 @keyframes enter{0%{opacity:0;transform:perspective(1100px) translateY(-54px) scale(.965) rotateX(2deg);filter:blur(5px)}38%{opacity:.72;filter:blur(1.5px)}72%{transform:perspective(1100px) translateY(5px) scale(1.003) rotateX(0);filter:blur(0)}100%{opacity:1;transform:perspective(1100px) translateY(0) scale(1) rotateX(0);filter:blur(0)}}
 .slide:before{content:"";position:absolute;inset:15px;border:1px solid #d9c19e;border-radius:20px;pointer-events:none;z-index:-1}
@@ -65,10 +64,8 @@ p{margin:0 0 18px}strong{color:var(--rust)}.sub{font:500 20px/1.6 var(--head);co
 </head>
 <body>
 <div id="leaf-layer" aria-hidden="true"></div>
-<div class="deck">
-<header class="topline"><div class="brandmark"><b>POETRY IN FOCUS</b><span>✦</span><span>Sắc thu trong thơ</span></div><div id="topCount">01 / 16</div></header>
-<main class="stage" id="stage">
-<div class="tree-background" aria-hidden="true"><svg viewBox="0 0 440 650" xmlns="http://www.w3.org/2000/svg">
+<div class="tree-background" aria-hidden="true">
+<svg viewBox="0 0 440 650" xmlns="http://www.w3.org/2000/svg">
  <defs>
   <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#67402d"/><stop offset=".48" stop-color="#986044"/><stop offset="1" stop-color="#573525"/></linearGradient>
   <radialGradient id="crown"><stop stop-color="#dca45b"/><stop offset=".72" stop-color="#bd7543"/><stop offset="1" stop-color="#945139"/></radialGradient>
@@ -94,8 +91,11 @@ p{margin:0 0 18px}strong{color:var(--rust)}.sub{font:500 20px/1.6 var(--head);co
   <circle cx="365" cy="323" r="17"/><circle cx="175" cy="302" r="15"/><circle cx="263" cy="287" r="17"/>
  </g>
  <g fill="#a65c3e" opacity=".8"><path d="M49 91q20-26 39-2-19 29-39 2"/><path d="M353 69q24-21 38 6-23 24-38-6"/><path d="M91 390q20-25 38 0-19 24-38 0"/></g>
-</svg></div>
-<div class="tree-background" aria-hidden="true">
+</svg>
+</div>
+<div class="deck">
+<header class="topline"><div class="brandmark"><b>POETRY IN FOCUS</b><span>✦</span><span>Sắc thu trong thơ</span></div><div id="topCount">01 / 16</div></header>
+<main class="stage" id="stage">
 <section class="slide cover active" data-slide="1" aria-label="Slide 1: Mở đầu">
  <p class="kicker">Văn học · Thơ Việt Nam hiện đại</p><h1>Sang<br>thu</h1><p class="author">Hữu Thỉnh</p><p class="cover-note">Khoảnh khắc giao mùa dịu nhẹ — khi đất trời khẽ chuyển mình từ hạ sang thu.</p>
  <span class="sticker sun">☼</span><span class="sticker label">A SEASON IN VERSE</span><span class="leaf a">❧</span><span class="leaf b">✳</span>
@@ -149,5 +149,4 @@ Trên hàng cây đứng tuổi.</div><aside class="poem-mark"><b>03</b>Từ bi�
 <script>
 (()=>{const leafLayer=document.getElementById('leaf-layer');if(leafLayer){const symbols=['🍂','🍁','🍂','🍃'];for(let i=0;i<24;i++){const leaf=document.createElement('span');leaf.className='falling-leaf';leaf.textContent=symbols[i%symbols.length];leaf.style.setProperty('--x',(Math.random()*100)+'%');leaf.style.setProperty('--size',(22+Math.random()*19)+'px');leaf.style.setProperty('--duration',(9+Math.random()*9)+'s');leaf.style.setProperty('--delay',(-Math.random()*18)+'s');const drift=35+Math.random()*110;leaf.style.setProperty('--drift',drift+'px');leaf.style.setProperty('--drift-back',(-drift*.55)+'px');leaf.style.setProperty('--drift-end',(-drift*.4)+'px');leafLayer.appendChild(leaf)}}const slides=[...document.querySelectorAll('.slide')],prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter'),topCount=document.getElementById('topCount'),bar=document.getElementById('bar'),stage=document.getElementById('stage');let current=0;const answers=[0,1,2,2,1],picked={};function render(){slides.forEach((s)=>{s.classList.remove('active');s.setAttribute('aria-hidden','true')});const shown=slides[current];shown.classList.add('active');shown.setAttribute('aria-hidden','false');void shown.offsetWidth;shown.style.animation='none';void shown.offsetWidth;shown.style.animation='';let n=String(current+1).padStart(2,'0')+' / '+slides.length;counter.textContent=n;topCount.textContent=n;bar.style.width=((current+1)/slides.length*100)+'%';prev.disabled=current===0;next.disabled=current===slides.length-1;next.textContent=current===slides.length-1?'Đã hết slide':'Tiếp theo →';if(current===14)updateScore()}function go(d){const n=Math.max(0,Math.min(slides.length-1,current+d));if(n===current)return;current=n;render()}prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1));slides.forEach((slide,i)=>slide.addEventListener('click',e=>{if(i!==current)return;if(e.target.closest('button,a,input,textarea,select,.option'))return;go(1)}));document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){if(e.target.closest('button'))return;e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}if(e.key==='Home'){current=0;render()}if(e.key==='End'){current=slides.length-1;render()}});let startX=0;stage.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});stage.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>65)go(dx<0?1:-1)},{passive:true});document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});document.querySelectorAll('[data-question]').forEach(slide=>slide.querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>{const q=Number(slide.dataset.question),a=Number(btn.dataset.answer);if(picked[q]!==undefined)return;picked[q]=a;const right=a===answers[q];btn.classList.add(right?'correct':'wrong');slide.querySelectorAll('.option').forEach((b)=>{b.disabled=true;if(Number(b.dataset.answer)===answers[q])b.classList.add('correct')});slide.querySelector('.feedback').textContent=right?'Chính xác! Bạn chọn đúng rồi.':'Chưa chính xác. Đáp án đúng đã được đánh dấu màu xanh.';})));function updateScore(){let count=answers.filter((a,i)=>picked[i]===a).length;document.getElementById('score').textContent=count+' / 5';document.getElementById('scoreNote').textContent=Object.keys(picked).length===5?'Bạn đã hoàn thành phần ôn tập. Cảm ơn đã tham gia!':'Bạn đã trả lời '+Object.keys(picked).length+' / 5 câu. Có thể quay lại các câu hỏi để hoàn thành.'}render()})();
 </script>
-</div>
 </body></html>
