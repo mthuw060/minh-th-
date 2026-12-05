@@ -65,7 +65,12 @@ p{margin:0 0 18px}strong{color:var(--rust)}.sub{font:500 20px/1.6 var(--head);co
 </head>
 <body>
 <div id="leaf-layer" aria-hidden="true"></div>
-<svg viewBox="0 0 440 650" xmlns="http://www.w3.org/2000/svg">
+
+</div>
+<div class="deck">
+<header class="topline"><div class="brandmark"><b>POETRY IN FOCUS</b><span>✦</span><span>Sắc thu trong thơ</span></div><div id="topCount">01 / 16</div></header>
+<main class="stage" id="stage">
+<div class="tree-background" aria-hidden="true"><svg viewBox="0 0 440 650" xmlns="http://www.w3.org/2000/svg">
  <defs>
   <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#67402d"/><stop offset=".48" stop-color="#986044"/><stop offset="1" stop-color="#573525"/></linearGradient>
   <radialGradient id="crown"><stop stop-color="#dca45b"/><stop offset=".72" stop-color="#bd7543"/><stop offset="1" stop-color="#945139"/></radialGradient>
@@ -91,10 +96,7 @@ p{margin:0 0 18px}strong{color:var(--rust)}.sub{font:500 20px/1.6 var(--head);co
   <circle cx="365" cy="323" r="17"/><circle cx="175" cy="302" r="15"/><circle cx="263" cy="287" r="17"/>
  </g>
  <g fill="#a65c3e" opacity=".8"><path d="M49 91q20-26 39-2-19 29-39 2"/><path d="M353 69q24-21 38 6-23 24-38-6"/><path d="M91 390q20-25 38 0-19 24-38 0"/></g>
-</svg>
-</div>
-<header class="topline"><div class="brandmark"><b>POETRY IN FOCUS</b><span>✦</span><span>Sắc thu trong thơ</span></div><div id="topCount">01 / 16</div></header>
-<main class="stage" id="stage">
+</svg></div>
 <div class="tree-background" aria-hidden="true">
 <section class="slide cover active" data-slide="1" aria-label="Slide 1: Mở đầu">
  <p class="kicker">Văn học · Thơ Việt Nam hiện đại</p><h1>Sang<br>thu</h1><p class="author">Hữu Thỉnh</p><p class="cover-note">Khoảnh khắc giao mùa dịu nhẹ — khi đất trời khẽ chuyển mình từ hạ sang thu.</p>
@@ -149,4 +151,5 @@ Trên hàng cây đứng tuổi.</div><aside class="poem-mark"><b>03</b>Từ bi�
 <script>
 (()=>{const leafLayer=document.getElementById('leaf-layer');if(leafLayer){const symbols=['🍂','🍁','🍂','🍃'];for(let i=0;i<24;i++){const leaf=document.createElement('span');leaf.className='falling-leaf';leaf.textContent=symbols[i%symbols.length];leaf.style.setProperty('--x',(Math.random()*100)+'%');leaf.style.setProperty('--size',(22+Math.random()*19)+'px');leaf.style.setProperty('--duration',(9+Math.random()*9)+'s');leaf.style.setProperty('--delay',(-Math.random()*18)+'s');const drift=35+Math.random()*110;leaf.style.setProperty('--drift',drift+'px');leaf.style.setProperty('--drift-back',(-drift*.55)+'px');leaf.style.setProperty('--drift-end',(-drift*.4)+'px');leafLayer.appendChild(leaf)}}const slides=[...document.querySelectorAll('.slide')],prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter'),topCount=document.getElementById('topCount'),bar=document.getElementById('bar'),stage=document.getElementById('stage');let current=0;const answers=[0,1,2,2,1],picked={};function render(){slides.forEach((s)=>{s.classList.remove('active');s.setAttribute('aria-hidden','true')});const shown=slides[current];shown.classList.add('active');shown.setAttribute('aria-hidden','false');void shown.offsetWidth;shown.style.animation='none';void shown.offsetWidth;shown.style.animation='';let n=String(current+1).padStart(2,'0')+' / '+slides.length;counter.textContent=n;topCount.textContent=n;bar.style.width=((current+1)/slides.length*100)+'%';prev.disabled=current===0;next.disabled=current===slides.length-1;next.textContent=current===slides.length-1?'Đã hết slide':'Tiếp theo →';if(current===14)updateScore()}function go(d){const n=Math.max(0,Math.min(slides.length-1,current+d));if(n===current)return;current=n;render()}prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1));slides.forEach((slide,i)=>slide.addEventListener('click',e=>{if(i!==current)return;if(e.target.closest('button,a,input,textarea,select,.option'))return;go(1)}));document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){if(e.target.closest('button'))return;e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}if(e.key==='Home'){current=0;render()}if(e.key==='End'){current=slides.length-1;render()}});let startX=0;stage.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});stage.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>65)go(dx<0?1:-1)},{passive:true});document.getElementById('full').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()});document.querySelectorAll('[data-question]').forEach(slide=>slide.querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>{const q=Number(slide.dataset.question),a=Number(btn.dataset.answer);if(picked[q]!==undefined)return;picked[q]=a;const right=a===answers[q];btn.classList.add(right?'correct':'wrong');slide.querySelectorAll('.option').forEach((b)=>{b.disabled=true;if(Number(b.dataset.answer)===answers[q])b.classList.add('correct')});slide.querySelector('.feedback').textContent=right?'Chính xác! Bạn chọn đúng rồi.':'Chưa chính xác. Đáp án đúng đã được đánh dấu màu xanh.';})));function updateScore(){let count=answers.filter((a,i)=>picked[i]===a).length;document.getElementById('score').textContent=count+' / 5';document.getElementById('scoreNote').textContent=Object.keys(picked).length===5?'Bạn đã hoàn thành phần ôn tập. Cảm ơn đã tham gia!':'Bạn đã trả lời '+Object.keys(picked).length+' / 5 câu. Có thể quay lại các câu hỏi để hoàn thành.'}render()})();
 </script>
+</div>
 </body></html>
