@@ -22,8 +22,8 @@ button{font:inherit}
 .brandmark{display:flex;align-items:center;gap:9px}.brandmark b{color:var(--rust)}
 .stage{width:min(1180px,100%);flex:1;display:grid;place-items:center;perspective:1200px}
 .slide{position:relative;width:100%;min-height:min(690px,calc(100svh - 120px));padding:clamp(28px,5vw,76px);border:1px solid #fff9;border-radius:28px;background:linear-gradient(145deg,#fffaf1f2,#f8efdfed);box-shadow:var(--shadow);overflow:hidden;display:none;isolation:isolate}
-.slide.active{display:flex;flex-direction:column;justify-content:center;animation:enter 1.5s cubic-bezier(.2,.72,.2,1) both}
-@keyframes enter{0%{opacity:0;transform:translateY(-38px) scale(.985);filter:blur(2px)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.slide.active{display:flex;flex-direction:column;justify-content:center;transform-origin:50% 35%;animation:enter 1.5s cubic-bezier(.22,.68,.2,1) both}
+@keyframes enter{0%{opacity:0;transform:perspective(1100px) translateY(-54px) scale(.965) rotateX(2deg);filter:blur(5px)}38%{opacity:.72;filter:blur(1.5px)}72%{transform:perspective(1100px) translateY(5px) scale(1.003) rotateX(0);filter:blur(0)}100%{opacity:1;transform:perspective(1100px) translateY(0) scale(1) rotateX(0);filter:blur(0)}}
 .slide:before{content:"";position:absolute;inset:15px;border:1px solid #d9c19e;border-radius:20px;pointer-events:none;z-index:-1}
 .slide:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#d8a66c20;right:-100px;top:-110px;z-index:-1}
 .kicker{font:700 13px var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--rust);margin:0 0 18px}
