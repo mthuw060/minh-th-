@@ -153,6 +153,178 @@ p{margin:0 0 18px}strong{color:var(--rust)}.sub{font:500 20px/1.6 var(--head);co
  .agenda-copy small{font-size:12px}
 }
 
+
+/* === VISUAL POLISH · CINEMATIC AUTUMN (CSS ONLY) === */
+:root{
+ --paper-glow:#fffdf7;--rust-deep:#713a2b;--amber:#c18a4d;
+ --shadow:0 22px 58px #51351f1c,0 3px 12px #51351f0c;
+}
+body{
+ background:
+  radial-gradient(ellipse at 14% 8%,#fff9ec 0,transparent 34%),
+  radial-gradient(ellipse at 88% 88%,#d9b78d55 0,transparent 30%),
+  linear-gradient(135deg,#e8d7bd,#f7eddd 52%,#e6d4bb);
+}
+.deck{padding-top:24px}
+.topline{letter-spacing:.16em;color:#80664f}
+.brandmark b{letter-spacing:.08em}
+.stage{filter:drop-shadow(0 18px 22px #65452a12)}
+.slide{
+ border:1px solid #fff9;
+ border-radius:30px;
+ box-shadow:0 25px 70px #50351f20,0 3px 10px #50351f0b;
+ background:
+  radial-gradient(circle at 100% 0%,#e6c99b38 0 16%,transparent 16.2%),
+  linear-gradient(145deg,#fffdf8ed,#f8efdfed);
+}
+.slide:before{inset:13px;border:1px solid #d6bd98;border-radius:21px}
+.slide:after{width:340px;height:340px;right:-150px;top:-170px;background:radial-gradient(circle,#d5a56b2c,transparent 68%)}
+.slide:not(.cover):not(.agenda-slide):not(.quiz-intro):not(.closing) .kicker{
+ display:inline-flex;align-self:flex-start;align-items:center;gap:10px;
+ padding:8px 13px;margin-bottom:19px;border:1px solid #ddc6a5;
+ border-radius:999px;background:#f2e5d2;color:#865038;
+ font-size:11px;letter-spacing:.16em;
+}
+.slide:not(.cover):not(.agenda-slide):not(.quiz-intro):not(.closing) .kicker:before{
+ content:"✦";font-size:12px;color:#b7844c
+}
+.slide:not(.cover):not(.agenda-slide):not(.quiz-intro):not(.closing)>h2{
+ max-width:900px;padding-bottom:15px;margin-bottom:23px;
+ border-bottom:1px solid #ddc9aa;
+ text-wrap:pretty;
+}
+.slide:not(.cover):not(.agenda-slide):not(.quiz-intro):not(.closing)>h2:after{
+ content:"";display:block;width:68px;height:3px;border-radius:4px;
+ background:linear-gradient(90deg,#9a5438,#d4a35d);position:relative;top:16px
+}
+.cover{
+ background:
+  radial-gradient(ellipse at 78% 18%,#d8b17a35,transparent 38%),
+  linear-gradient(125deg,#fffdf6 0%,#f8ecd8 54%,#e9d1b1 100%);
+ box-shadow:0 28px 78px #57381e2b,0 3px 12px #57381e12;
+}
+.cover:before{border:1px solid #c7a77c;border-radius:22px}
+.cover .cover-ghost{
+ color:#82452f;opacity:.09;
+ text-shadow:5px 8px 0 #c58a4b12;
+}
+.cover h1{
+ color:#713a2b;
+ text-shadow:0 2px 0 #fff9,0 9px 25px #87563b18;
+}
+.cover .author{letter-spacing:.015em;color:#81573d}
+.cover .cover-note{
+ padding-left:17px;border-left:3px solid #bf8950;
+ color:#654a37;
+}
+.cover .photo-garland{filter:drop-shadow(0 12px 12px #583b2620)}
+.cover .garland-frame{
+ background:linear-gradient(145deg,#fffdf6,#f0dfc5);
+ border:1px solid #cdb48f;
+ box-shadow:0 10px 20px #4d321f2b,0 2px 4px #4d321f18;
+}
+.cover .garland-frame img{border:1px solid #d8c5a7}
+.cover .sticker.sun{
+ background:radial-gradient(circle at 35% 30%,#f8d991,#dca85a);
+ box-shadow:0 9px 22px #8b5b2c2c,inset 0 2px 4px #fff8;
+}
+.cover .sticker.label{box-shadow:0 8px 18px #583b2630}
+.agenda-slide{
+ background:
+  radial-gradient(circle at 90% 12%,#d9b47a3b,transparent 28%),
+  linear-gradient(145deg,#fffdf7f5,#f0dfc7f5);
+}
+.agenda-link{
+ border-color:#d4bb96;
+ box-shadow:0 9px 20px #694a2b10,inset 0 1px 0 #fff;
+}
+.agenda-number{box-shadow:inset 0 2px 4px #fff3,0 4px 10px #69452b20}
+.agenda-copy strong{letter-spacing:-.02em}
+.agenda-footnote{padding-top:12px;border-top:1px dashed #d2b994}
+.poem-layout{gap:clamp(22px,3vw,40px)}
+.poem{
+ position:relative;padding:25px 28px;
+ border:1px solid #e0c9a7;border-radius:19px;
+ background:linear-gradient(145deg,#fffdf7,#f6ead7);
+ box-shadow:0 10px 24px #67472810,inset 0 1px 0 #fff;
+}
+.poem:before{
+ content:"“";position:absolute;top:-24px;left:12px;
+ font:700 92px/1 var(--body);color:#b77d4b28;pointer-events:none
+}
+.poem-mark{
+ border:1px solid #dfc8a6;
+ background:linear-gradient(145deg,#f4e7d2,#ead7b9);
+ box-shadow:0 12px 24px #67472814;
+}
+.analysis{
+ border:1px solid #d9bd96;
+ background:
+  radial-gradient(circle at 100% 0%,#e3c28c38,transparent 35%),
+  linear-gradient(145deg,#fffdf7,#f3e5d1);
+ box-shadow:0 12px 26px #67472810,inset 0 1px 0 #fff;
+}
+.stanza-analysis{gap:15px}
+.analysis-card{
+ position:relative;overflow:hidden;
+ border-color:#ddc6a4;
+ background:linear-gradient(145deg,#fffdf7,#f2e4cf);
+ box-shadow:0 9px 20px #67472812,inset 0 1px 0 #fff;
+ transition:transform .22s ease,box-shadow .22s ease;
+}
+.analysis-card:after{
+ content:"";position:absolute;right:-25px;bottom:-30px;width:85px;height:85px;
+ border:1px solid #c18a4d25;border-radius:50%;pointer-events:none
+}
+.analysis-card:hover{transform:translateY(-3px);box-shadow:0 14px 25px #67472818}
+.analysis-no{
+ background:linear-gradient(145deg,#a96242,#783c2c);
+ box-shadow:0 4px 10px #71432d2b,inset 0 1px 0 #fff4
+}
+.analysis-conclusion{
+ background:linear-gradient(100deg,#efe0c8,#f5ead9);
+ border-left-color:#a65e3e;
+ box-shadow:inset 0 1px 0 #fff8;
+}
+.bio-note{box-shadow:0 8px 20px #6747280c}
+.photo-slot{box-shadow:0 12px 26px #67472812}
+.question-number{
+ background:linear-gradient(100deg,#ead8bb,#f5ead7);
+ border:1px solid #d9c19b;
+ box-shadow:0 4px 10px #6747280b;
+}
+.option{
+ border:1px solid #ddc6a4;
+ box-shadow:0 5px 12px #6747280b,inset 0 1px 0 #fff;
+}
+.option:hover{box-shadow:0 10px 18px #67472814}
+.option.selected{box-shadow:0 0 0 3px #914b3614}
+.option.correct{box-shadow:0 0 0 3px #68764a18}
+.option.wrong{box-shadow:0 0 0 3px #a64d3c16}
+.quiz-intro{
+ background:
+  radial-gradient(circle at 50% 35%,#fff9eb 0,#f3e3c9 58%,#e7d1b2 100%);
+}
+.closing{
+ background:
+  radial-gradient(circle at 50% 20%,#fffaf0 0,#f4e5ce 48%,#e6d0b2 100%);
+}
+.closing .ornament{color:#a96b43;text-shadow:0 5px 14px #86532d1b}
+.controls{padding-top:18px}
+.counter{padding:7px 11px;border-radius:999px;background:#fff8edaa;border:1px solid #ddc6a4}
+@media(max-width:720px){
+ .slide{border-radius:22px}
+ .slide:before{inset:9px;border-radius:15px}
+ .poem{padding:19px 18px}
+ .analysis-card:hover{transform:none}
+ .cover .cover-note{max-width:85%}
+}
+@media(prefers-reduced-motion:reduce){
+ .analysis-card{transition:none}
+ .analysis-card:hover{transform:none}
+}
+/* === END VISUAL POLISH === */
+
 </style>
 </head>
 <body>
