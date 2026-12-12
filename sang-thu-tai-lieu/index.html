@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5ead8">
+<meta name="description" content="Tài liệu tương tác đầy đủ cho bài thuyết trình Sang thu – Hữu Thỉnh.">
+<title>Sang thu — Tài liệu đồng hành</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{--paper:#fbf5e9;--paper2:#f2e4cf;--ink:#38291f;--muted:#786250;--rust:#914a34;--terra:#c27a51;--gold:#c49a50;--sage:#747b58;--line:#dfc9aa;--shadow:0 14px 38px #57351c12;--head:"Be Vietnam Pro",sans-serif;--body:"Lora",Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:104px}body{margin:0;color:var(--ink);font:17px/1.8 var(--body);background:radial-gradient(circle at 8% 5%,#fff7e9 0,transparent 28%),linear-gradient(135deg,#eee0cb,#f8f0e3 48%,#e9d8c1);min-height:100vh}
+a{color:inherit}button{font:inherit}.leaf-bg{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.25;background-image:radial-gradient(ellipse at 12% 22%,#c58a4c 0 2px,transparent 3px),radial-gradient(ellipse at 88% 64%,#9d6841 0 2px,transparent 3px);background-size:170px 190px,230px 210px}
+.progress{position:fixed;top:0;left:0;height:4px;background:var(--rust);width:0;z-index:20;transition:width .15s}
+header.hero{position:relative;overflow:hidden;padding:58px max(24px,calc((100vw - 1180px)/2)) 46px;background:linear-gradient(120deg,#f8eddaed,#ead4b8e8);border-bottom:1px solid var(--line)}
+.hero:after{content:"thu";position:absolute;right:4%;bottom:-105px;font:700 clamp(150px,25vw,330px)/1 var(--body);color:#914a34;opacity:.07;pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 260px;gap:30px;align-items:center}
+.eyebrow,.tag{font:700 11px var(--head);letter-spacing:.17em;text-transform:uppercase;color:var(--rust)}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.28;margin:0;color:var(--rust)}h1{font-size:clamp(52px,8vw,92px);letter-spacing:-.06em;margin:10px 0 4px}h2{font-size:clamp(29px,4vw,42px);margin:0 0 15px}h3{font-size:21px;margin:0 0 10px;color:#70402f}h4{font-size:16px;color:#79513b;margin:0 0 7px}
+.hero .author{font:italic 25px var(--body);color:#76513c;margin:0 0 12px}.hero .lead{max-width:690px;color:#624d3d;font-size:18px;margin:0}
+.hero-art{position:relative;min-height:190px;display:grid;place-items:center}.hero-art img{width:155px;height:190px;object-fit:cover;border:9px solid #fff8eb;box-shadow:0 14px 30px #54351f30;transform:rotate(5deg);border-radius:3px}.hero-stamp{position:absolute;right:0;bottom:4px;padding:10px 14px;background:#96513a;color:#fff4e6;font:700 11px var(--head);letter-spacing:.1em;transform:rotate(-6deg)}
+.layout{max-width:1180px;margin:28px auto 80px;padding:0 20px;display:grid;grid-template-columns:255px minmax(0,1fr);gap:28px;align-items:start}
+.sidebar{position:sticky;top:22px;padding:20px 16px;border:1px solid #dfc9aa;border-radius:20px;background:#fff9efdc;box-shadow:var(--shadow);max-height:calc(100vh - 44px);overflow:auto}
+.side-title{font:800 12px var(--head);letter-spacing:.12em;color:var(--rust);margin:0 0 12px;padding:0 8px}
+.navlist{display:grid;gap:5px}.navlist a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:11px;text-decoration:none;font:500 12px/1.45 var(--head);color:#6e5a48;transition:.2s}
+.navlist a span{font-weight:800;color:#b07a4d;font-size:11px}.navlist a:hover,.navlist a.active{background:#efe0c9;color:#733f2e}.navlist a.active{box-shadow:inset 3px 0 var(--rust)}
+.side-note{margin:16px 5px 0;padding:12px;border-radius:12px;background:#f2e5d1;font:400 11px/1.6 var(--head);color:#795e49}
+main{min-width:0}.section{scroll-margin-top:90px;margin-bottom:22px;padding:clamp(23px,4vw,42px);border:1px solid #eadbc5;border-radius:22px;background:#fffaf1ed;box-shadow:var(--shadow);position:relative}
+.section:before{content:"";position:absolute;inset:10px;border:1px solid #ead9c0;border-radius:15px;pointer-events:none}
+.section>*{position:relative}.section-head{display:flex;gap:12px;align-items:center;margin-bottom:18px}.section-no{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#914a34;color:#fff4e7;font:800 13px var(--head)}
+.section p{margin:0 0 14px}.section p:last-child{margin-bottom:0}.muted{color:var(--muted)}.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.info-card,.note-card,.analysis-card{border:1px solid var(--line);border-radius:16px;padding:17px 18px;background:linear-gradient(145deg,#fffaf1,#f4e8d5)}
+.info-card p,.note-card p{font-size:15px;margin:0}.info-card .mini{font:700 10px var(--head);letter-spacing:.13em;text-transform:uppercase;color:#a36b45;margin-bottom:7px}
+.author-row{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:start}.author-row img{width:100%;height:235px;object-fit:contain;padding:10px;background:#f0e0c8;border:1px solid var(--line);border-radius:16px}
+.fact-list{display:grid;gap:9px;margin-top:13px}.fact{padding:10px 13px;border-left:3px solid var(--terra);background:#f5ead9;border-radius:0 10px 10px 0;font-size:14px}
+.callout{margin-top:16px;padding:15px 18px;border-left:4px solid var(--gold);border-radius:0 13px 13px 0;background:#f2e5cf;color:#624a38;font-size:15px}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}.pill{padding:6px 11px;border-radius:999px;background:#efe1ca;color:#79513b;font:600 11px var(--head)}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.time-card{padding:14px;border-radius:14px;background:#f3e7d5;border:1px solid var(--line)}.time-card b{display:block;color:var(--rust);font:800 12px var(--head);margin-bottom:6px}.time-card span{font-size:13px;line-height:1.55;display:block}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.analysis-card{padding:17px}.analysis-card .quote{font:italic 14px var(--body);color:#9a5c3c;margin:0 0 9px}.analysis-card p,.analysis-card li{font-size:14px;line-height:1.75}.analysis-card ul{padding-left:19px;margin:7px 0 0}.analysis-card li+li{margin-top:5px}
+.poem-focus{padding:13px 16px;background:#f2e5d2;border-radius:12px;color:#75543d;font:italic 15px/1.8 var(--body);margin:0 0 16px}
+.takeaway{margin-top:15px;padding:15px 18px;background:#e9ddc6;border-radius:13px;color:#5d4938;font-size:14px}.takeaway b{color:#86462f}
+.art-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.art-grid .info-card{padding:16px}.art-grid p{font-size:14px}
+.conclusion{background:linear-gradient(135deg,#f5ead8,#ead7bd)}.conclusion .big-thought{font:italic 21px/1.65 var(--body);color:#75452f;padding:15px 0;border-top:1px solid #d8bea0;border-bottom:1px solid #d8bea0;margin:15px 0}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 17px}.toolbtn,.markbtn{border:1px solid #c8a77f;background:#fff8ed;color:#704831;padding:9px 13px;border-radius:999px;font:600 11px var(--head);cursor:pointer;transition:.2s}.toolbtn:hover,.markbtn:hover{background:#f0dfc7;transform:translateY(-1px)}.markbtn.marked{background:#8a4a35;color:#fff5e7;border-color:#8a4a35}
+.section-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:13px;border-top:1px dashed #d7c09e}.status{font:600 11px var(--head);color:#8a765f}
+.quiz{display:grid;gap:12px}.quiz-item{padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff9ef}.quiz-item h4{margin-bottom:10px}.quiz-item label{display:flex;gap:9px;align-items:flex-start;margin:7px 0;font:400 13px/1.6 var(--head);cursor:pointer}.quiz-item input{accent-color:#914a34;margin-top:4px}.answer{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#e9eddf;color:#4e6541;font:500 12px/1.6 var(--head)}.answer.show{display:block}
+footer{max-width:1180px;margin:0 auto 35px;padding:0 20px;color:#7c6855;font:500 11px/1.7 var(--head);text-align:center}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr 160px}.hero-art img{width:125px;height:155px}.layout{grid-template-columns:1fr;margin-top:16px}.sidebar{position:sticky;top:4px;z-index:10;max-height:none;padding:10px 12px;border-radius:0 0 15px 15px;margin:0 -20px}.side-title{display:none}.navlist{display:flex;overflow-x:auto;gap:4px}.navlist a{white-space:nowrap;flex:0 0 auto;padding:8px 10px}.navlist a span{display:none}.side-note{display:none}.section{scroll-margin-top:72px}}
+@media(max-width:600px){body{font-size:16px}.hero{padding-top:36px!important}.hero-inner{grid-template-columns:1fr 105px;gap:12px}.hero-art{min-height:135px}.hero-art img{width:92px;height:125px;border-width:6px}.hero-stamp{font-size:8px;padding:7px}.hero .lead{font-size:15px}.hero .author{font-size:21px}.layout{padding:0 12px}.section{padding:23px 18px;border-radius:17px}.section:before{inset:7px}.section-head{align-items:flex-start}.section-no{width:35px;height:35px;flex-basis:35px}.intro-grid,.analysis-grid,.art-grid{grid-template-columns:1fr}.author-row{grid-template-columns:1fr}.author-row img{width:150px;height:180px}.timeline{grid-template-columns:1fr}.section-tools{align-items:flex-start;flex-direction:column}.hero:after{right:-35px;bottom:-40px}}
+@media print{body{background:#fff}.progress,.sidebar,.toolbar,.section-tools,footer{display:none!important}.layout{display:block;margin:0;padding:0}.section{break-inside:avoid;box-shadow:none;margin-bottom:12px}.section:before{display:none}.hero{padding:20px!important}.hero-art{display:none}}
+</style>
+</head>
+<body>
+<div class="leaf-bg" aria-hidden="true"></div><div class="progress" id="progress"></div>
+<header class="hero">
+ <div class="hero-inner">
+  <div><div class="eyebrow">TÀI LIỆU TƯƠNG TÁC · NGỮ VĂN</div><h1>Sang thu</h1><p class="author">Hữu Thỉnh</p><p class="lead">Tài liệu đồng hành cùng bài thuyết trình. Nội dung được mở rộng để người nghe có thể theo dõi từng phần, đọc kĩ các ý phân tích và ghi nhớ kiến thức trọng tâm.</p></div>
+  <div class="hero-art"><img src="../sang-thu/la-phong-1.webp" alt="Lá phong mùa thu"><span class="hero-stamp">POETRY IN FOCUS ✦</span></div>
+ </div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <p class="side-title">MỤC LỤC · THEO DÕI BÀI NÓI</p>
+ <nav class="navlist" id="nav">
+  <a href="#overview"><span>01</span>Tổng quan</a><a href="#author"><span>02</span>Tác giả</a><a href="#work"><span>03</span>Tác phẩm</a><a href="#stanza1"><span>04</span>Khổ thơ 1</a><a href="#stanza2"><span>05</span>Khổ thơ 2</a><a href="#stanza3"><span>06</span>Khổ thơ 3</a><a href="#art"><span>07</span>Nghệ thuật</a><a href="#conclusion"><span>08</span>Tổng kết</a><a href="#review"><span>09</span>Ôn tập</a>
+ </nav>
+ <div class="side-note">✦ Chọn mục để chuyển nhanh đến phần tương ứng. Khi cuộn trang, mục đang đọc sẽ tự động được đánh dấu.</div>
+</aside>
+<main>
+<section class="section" id="overview">
+ <div class="section-head"><span class="section-no">01</span><div><div class="tag">MỞ ĐẦU</div><h2>Tổng quan bài học</h2></div></div>
+ <p><em>Sang thu</em> là bài thơ thể hiện những cảm nhận tinh tế của Hữu Thỉnh trước khoảnh khắc thiên nhiên chuyển từ mùa hạ sang mùa thu. Bài thơ không miêu tả mùa thu bằng những hình ảnh ước lệ xa xôi mà bắt đầu từ những dấu hiệu gần gũi, nhẹ nhàng của cảnh vật.</p>
+ <div class="intro-grid">
+  <div class="info-card"><div class="mini">Trọng tâm nội dung</div><p>Cảm nhận về sự chuyển biến của thiên nhiên trong thời khắc giao mùa; từ đó gợi ra những suy ngẫm về con người và cuộc sống.</p></div>
+  <div class="info-card"><div class="mini">Trọng tâm nghệ thuật</div><p>Quan sát tinh tế, hình ảnh giàu sức gợi, từ ngữ chọn lọc, nhân hóa, tương phản và ẩn dụ.</p></div>
+ </div>
+ <div class="timeline">
+  <div class="time-card"><b>KHỔ 1 · TÍN HIỆU</b><span>Những dấu hiệu đầu tiên của mùa thu xuất hiện qua hương, gió và sương.</span></div>
+  <div class="time-card"><b>KHỔ 2 · GIAO MÙA</b><span>Không gian thiên nhiên mở rộng, các sự vật chuyển động với nhịp điệu khác nhau.</span></div>
+  <div class="time-card"><b>KHỔ 3 · SUY NGẪM</b><span>Thiên nhiên dần ổn định, mở ra ý nghĩa ẩn dụ về sự từng trải của con người.</span></div>
+ </div>
+ <div class="callout"><b>Mạch cảm xúc:</b> Từ ngỡ ngàng trước tín hiệu thu sang → say mê quan sát bức tranh thiên nhiên giao mùa → lắng lại trong những suy ngẫm về cuộc đời.</div>
+ <div class="section-tools"><span class="status">Phần 1 / 9 · Tổng quan</span><button class="markbtn" type="button">Đánh dấu đã trình bày ✓</button></div>
+</section>
+
+<section class="section" id="author">
+ <div class="section-head"><span class="section-no">02</span><div><div class="tag">PHẦN 1 · TÁC GIẢ</div><h2>Đôi nét về nhà thơ Hữu Thỉnh</h2></div></div>
+ <div class="author-row"><img src="../sang-thu/download.jpg" alt="Chân dung nhà thơ Hữu Thỉnh"><div>
+  <p><b>Hữu Thỉnh</b> là nhà thơ trưởng thành trong thời kỳ kháng chiến chống Mỹ. Thơ ông thường hướng về con người, cuộc sống và vẻ đẹp bình dị của thiên nhiên, quê hương.</p>
+  <p>Thơ Hữu Thỉnh có giọng điệu chân thành, giàu suy tư. Hình ảnh thơ thường gần gũi với đời sống nhưng có khả năng gợi ra nhiều liên tưởng và cảm xúc.</p>
+  <p>Trong <em>Sang thu</em>, nét đặc trưng ấy thể hiện qua cách nhà thơ nhận ra mùa thu từ những biến chuyển rất nhỏ của cảnh vật. Từ cảm nhận thiên nhiên, tác phẩm còn gợi suy ngẫm về con người khi đã trải qua những thay đổi của cuộc sống.</p>
+ </div></div>
+ <div class="fact-list">
+  <div class="fact"><b>Phong cách thể hiện:</b> chân thành, nhẹ nhàng, giàu suy tư.</div>
+  <div class="fact"><b>Đề tài gần gũi:</b> con người, cuộc sống, thiên nhiên và quê hương.</div>
+  <div class="fact"><b>Dấu ấn trong bài thơ:</b> khả năng quan sát tinh tế và liên tưởng giàu ý nghĩa trước thời khắc giao mùa.</div>
+ </div>
+ <div class="section-tools"><span class="status">Phần 2 / 9 · Tác giả</span><button class="markbtn" type="button">Đánh dấu đã trình bày ✓</button></div>
+</section>
+
+<section class="section" id="work">
+ <div class="section-head"><span class="section-no">03</span><div><div class="tag">PHẦN 2 · TÁC PHẨM</div><h2>Khám phá bài thơ “Sang thu”</h2></div></div>
+ <div class="intro-grid">
+  <div class="info-card"><div class="mini">Nhan đề</div><p><b>Sang thu</b> gợi thời điểm chuyển tiếp từ hạ sang thu. Từ “sang” nhấn mạnh quá trình chuyển mùa đang diễn ra, chưa phải sự thay đổi đột ngột.</p></div>
+  <div class="info-card"><div class="mini">Cảm hứng chủ đạo</div><p>Cảm nhận tinh tế trước thiên nhiên trong khoảnh khắc giao mùa, đồng thời gửi gắm suy ngẫm về sự trưởng thành và trải nghiệm của con người.</p></div>
+ </div>
+ <h3 style="margin-top:20px">Bố cục và mạch triển khai</h3>
+ <div class="timeline">
+  <div class="time-card"><b>KHỔ THƠ THỨ NHẤT</b><span>Những tín hiệu đầu tiên báo hiệu mùa thu: hương ổi, gió se và làn sương.</span></div>
+  <div class="time-card"><b>KHỔ THƠ THỨ HAI</b><span>Bức tranh thiên nhiên trong không gian rộng hơn với dòng sông, cánh chim và đám mây.</span></div>
+  <div class="time-card"><b>KHỔ THƠ THỨ BA</b><span>Những dấu hiệu cuối hạ còn vương lại và suy ngẫm về con người từng trải.</span></div>
+ </div>
+ <p class="muted">Ba khổ thơ liên kết theo trình tự cảm nhận: từ gần đến xa, từ những tín hiệu mơ hồ đến hình ảnh rõ nét, rồi từ cảnh vật đi đến chiều sâu suy tưởng.</p>
+ <div class="callout"><b>Chú ý khi theo dõi:</b> Bài thơ không chỉ kể về sự thay đổi của thời tiết. Cảnh vật giao mùa còn là điểm tựa để nhà thơ bộc lộ tâm trạng và suy nghĩ.</div>
+ <div class="section-tools"><span class="status">Phần 3 / 9 · Tác phẩm</span><button class="markbtn" type="button">Đánh dấu đã trình bày ✓</button></div>
+</section>
+
+<section class="section" id="stanza1">
+ <div class="section-head"><span class="section-no">04</span><div><div class="tag">PHÂN TÍCH TÁC PHẨM · KHỔ 1</div><h2>Tín hiệu đầu tiên của mùa thu</h2></div></div>
+ <p class="poem-focus">Trọng tâm khổ thơ: hương ổi, làn gió se và màn sương chậm rãi. Thiên nhiên mới chỉ hé lộ những dấu hiệu rất nhẹ, nhưng đã đủ để đánh thức cảm nhận của nhà thơ.</p>
+ <div class="analysis-grid">
+  <article class="analysis-card"><h3>1. Hương ổi – tín hiệu bất ngờ</h3><p class="quote">Từ khóa: “bỗng” · “phả” · “hương ổi”</p><ul>
+   <li><b>“Bỗng”</b> diễn tả sự bất ngờ, ngỡ ngàng. Mùa thu đến không theo một lời báo trước rõ ràng mà được nhà thơ chợt nhận ra.</li>
+   <li><b>“Hương ổi”</b> là tín hiệu thân thuộc của làng quê, gợi cảm giác gần gũi và bình dị.</li>
+   <li>Động từ <b>“phả”</b> gợi làn hương đậm, lan tỏa rõ rệt trong không khí, như chủ động chạm đến các giác quan.</li>
+   <li>Việc cảm nhận mùa thu bằng mùi hương cho thấy sự nhạy bén của tâm hồn trước thay đổi nhỏ bé của thiên nhiên.</li>
+  </ul></article>
+  <article class="analysis-card"><h3>2. Gió se và làn sương</h3><p class="quote">Từ khóa: “gió se” · “chùng chình”</p><ul>
+   <li><b>“Gió se”</b> gợi làn gió hơi lạnh, khô nhẹ, khác với cảm giác oi nóng thường gắn với mùa hạ.</li>
+   <li>Hình ảnh sương đi qua ngõ khiến không gian trở nên mềm mại, mờ ảo và yên tĩnh.</li>
+   <li>Từ láy <b>“chùng chình”</b> kết hợp với cách diễn đạt mang tính nhân hóa khiến làn sương như có dáng vẻ chậm rãi, cố ý nấn ná, lưu luyến.</li>
+   <li>Nhịp điệu chậm của sương làm nổi bật khoảnh khắc giao mùa nhẹ nhàng, không vội vã.</li>
+  </ul></article>
+  <article class="analysis-card"><h3>3. Cảm xúc của nhà thơ</h3><p class="quote">Từ khóa: “hình như”</p><ul>
+   <li>Cách nói <b>“hình như”</b> thể hiện cảm giác chưa hoàn toàn chắc chắn, vừa ngỡ ngàng vừa bâng khuâng.</li>
+   <li>Nhà thơ nhận ra thu qua những dấu hiệu rất nhỏ nên cảm xúc cũng đến một cách nhẹ nhàng, tinh tế.</li>
+   <li>Câu thơ khép lại khổ đầu như một lời tự hỏi, tự xác nhận: mùa thu dường như đã thật sự hiện diện.</li>
+  </ul></article>
+  <article class="analysis-card"><h3>4. Cách cảm nhận bằng nhiều giác quan</h3><p class="quote">Khứu giác · xúc giác · thị giác</p><ul>
+   <li>Hương ổi gợi cảm nhận bằng khứu giác; gió se đem đến cảm giác qua xúc giác; sương hiện lên trước mắt qua thị giác.</li>
+   <li>Các tín hiệu kết hợp khiến bức tranh đầu thu vừa có hương vị, vừa có hơi lạnh và hình ảnh.</li>
+   <li>Thiên nhiên được cảm nhận trực tiếp, gần gũi chứ không phải qua những biểu tượng xa lạ.</li>
+  </ul></article>
+ </div>
+ <div class="takeaway"><b>Chốt ý:</b> Khổ thơ đầu khắc họa khoảnh khắc nhà thơ bất chợt nhận ra mùa thu qua hương ổi, gió se và làn sương. Qua đó, tác giả thể hiện tâm hồn nhạy cảm, tinh tế và tình yêu thiên nhiên tha thiết.</div>
+ <div class="section-tools"><span class="status">Phần 4 / 9 · Phân tích khổ 1</span><button class="markbtn" type="button">Đánh dấu đã trình bày ✓</button></div>
+</section>
+
+<section class="section" id="stanza2">
+ <div class="section-head"><span class="section-no">05</span><div><div class="tag">PHÂN TÍCH TÁC PHẨM · KHỔ 2</div><h2>Bức tranh thiên nhiên lúc giao mùa</h2></div></div>
+ <p class="poem-focus">Trọng tâm khổ thơ: không gian được mở rộng từ ngõ nhỏ ra dòng sông, bầu trời và cánh chim. Những sự vật có nhịp chuyển động khác nhau, tạo nên bức tranh giao mùa sinh động.</p>
+ <div class="analysis-grid">
+  <article class="analysis-card"><h3>1. Dòng sông chậm rãi</h3><p class="quote">Từ khóa: “dềnh dàng”</p><ul>
+   <li>Từ láy <b>“dềnh dàng”</b> gợi dáng vẻ chậm rãi, thong thả của dòng sông.</li>
+   <li>Dòng sông như có tâm trạng, không còn cuộn chảy gấp gáp mà trở nên khoan thai hơn.</li>
+   <li>Cách dùng từ giàu sức gợi khiến cảnh vật mang nét mềm mại, êm đềm của thời điểm đầu thu.</li>
+  </ul></article>
+  <article class="analysis-card"><h3>2. Cánh chim vội vã</h3><p class="quote">Từ khóa: “vội vã”</p><ul>
+   <li>Trái với dòng sông, cánh chim bắt đầu chuyển động nhanh hơn.</li>
+   <li>Từ <b>“vội vã”</b> gợi cảm giác khẩn trương, như thể cánh chim đang chuẩn bị cho sự thay đổi của thời tiết và mùa lạnh sắp tới.</li>
+   <li>Sự đối lập giữa dòng sông thong thả và cánh chim nhanh chóng làm nổi bật những nhịp điệu khác nhau của thiên nhiên.</li>
+  </ul></article>
+  <article class="analysis-card"><h3>3. Đám mây nối hai mùa</h3><p class="quote">Từ khóa: “vắt nửa mình sang thu”</p><ul>
+   <li>Hình ảnh đám mây được hình dung như đang mang một nửa dáng vẻ mùa hạ, nửa còn lại nghiêng sang mùa thu.</li>
+   <li>Động từ <b>“vắt”</b> tạo liên tưởng về một đường nối mềm mại giữa hai mùa, khiến đám mây như có hình khối và chuyển động.</li>
+   <li>Cách diễn đạt giàu chất tạo hình, kết hợp nhân hóa và liên tưởng sáng tạo, làm khoảnh khắc giao mùa trở nên hữu hình.</li>
+  </ul></article>
+  <article class="analysis-card"><h3>4. Bức tranh thiên nhiên được mở rộng</h3><p class="quote">Không gian · nhịp điệu · liên tưởng</p><ul>
+   <li>Nếu khổ đầu tập trung vào những dấu hiệu gần gũi quanh ngõ, khổ hai mở rộng tầm nhìn ra sông, trời và cánh chim.</li>
+   <li>Các sự vật không chuyển mùa cùng một nhịp: có sự chậm rãi, có sự vội vàng, có sự chuyển tiếp mềm mại.</li>
+   <li>Điều đó cho thấy khả năng quan sát tinh tế và trí tưởng tượng phong phú của nhà thơ.</li>
+  </ul></article>
+ </div>
+ <div class="takeaway"><b>Chốt ý:</b> Khổ thơ thứ hai khắc họa bức tranh thiên nhiên giao mùa rộng mở, sinh động và mềm mại. Những từ láy đối lập cùng hình ảnh đám mây độc đáo thể hiện sự quan sát tinh tế và khả năng liên tưởng giàu sức gợi của Hữu Thỉnh.</div>
+ <div class="section-tools"><span class="status">Phần 5 / 9 · Phân tích khổ 2</span><button class="markbtn" type="button">Đánh dấu đã trình bày ✓</button></div>
+</section>
+
+<section class="section" id="stanza3">
+ <div class="section-head"><span class="section-no">06</span><div><div class="tag">PHÂN TÍCH TÁC PHẨM · KHỔ 3</div><h2>Những suy ngẫm trong khoảnh khắc sang thu</h2></div></div>
+ <p class="poem-focus">Trọng tâm khổ thơ: những dấu hiệu mùa hạ vẫn còn nhưng đang giảm dần. Từ hiện tượng thiên nhiên, hình ảnh thơ mở ra tầng nghĩa ẩn dụ về sự từng trải và bản lĩnh của con người.</p>
+ <div class="analysis-grid">
+  <article class="analysis-card"><h3>1. Dấu hiệu mùa hạ còn vương</h3><p class="quote">Từ khóa: “vẫn còn” · “vơi dần”</p><ul>
+   <li>Nắng và mưa mùa hạ chưa biến mất hoàn toàn, nhưng cường độ đã giảm, không còn gay gắt và dồn dập như trước.</li>
+   <li>Cụm từ <b>“vẫn còn”</b> nhấn mạnh sự hiện diện dai dẳng của dấu hiệu mùa cũ.</li>
+   <li>Cách nói <b>“vơi dần”</b> gợi sự giảm bớt từ từ, cho thấy mùa thu đang dần chiếm ưu thế.</li>
+   <li>Hai cách diễn đạt đặt cạnh nhau làm rõ tính chất chuyển tiếp: mùa hạ chưa qua hẳn, mùa thu cũng đang đến từng bước.</li>
+  </ul></article>
+  <article class="analysis-card"><h3>2. Sấm và hàng cây – nghĩa thực</h3><p class="quote">Hiện tượng thiên nhiên</p><ul>
+   <li>Ở lớp nghĩa trực tiếp, sấm là âm thanh thường xuất hiện trong những cơn mưa mùa hạ.</li>
+   <li>Hàng cây đứng tuổi là những cây đã trưởng thành, có thời gian sinh trưởng lâu năm.</li>
+   <li>Khi mùa hạ dần qua, tiếng sấm không còn khiến cảnh vật bất ngờ như trước; hàng cây đã vững vàng hơn trước những tác động của thời tiết.</li>
+  </ul></article>
+  <article class="analysis-card"><h3>3. Tầng nghĩa ẩn dụ</h3><p class="quote">“Sấm” · “hàng cây đứng tuổi”</p><ul>
+   <li><b>“Sấm”</b> có thể được liên tưởng đến những biến động, thử thách và bất thường trong cuộc sống.</li>
+   <li><b>“Hàng cây đứng tuổi”</b> gợi hình ảnh con người đã trải qua nhiều trải nghiệm, có vốn sống và sự từng trải.</li>
+   <li>Ẩn dụ giúp hình ảnh thiên nhiên vượt khỏi ý nghĩa tả cảnh thông thường để gợi ra suy ngẫm về con người.</li>
+  </ul></article>
+  <article class="analysis-card"><h3>4. Suy ngẫm về con người</h3><p class="quote">Sự trưởng thành · điềm tĩnh · bản lĩnh</p><ul>
+   <li>Người từng trải thường có khả năng bình tĩnh hơn khi đối diện với biến động.</li>
+   <li>Những thử thách đã qua giúp con người tích lũy kinh nghiệm, trở nên chín chắn và vững vàng.</li>
+   <li>Hình ảnh cuối bài vì thế mang ý nghĩa triết lí: trải nghiệm giúp con người trưởng thành, không dễ bị bất ngờ trước những đổi thay của cuộc đời.</li>
+  </ul></article>
+ </div>
+ <div class="takeaway"><b>Chốt ý:</b> Khổ thơ cuối vừa diễn tả những dấu hiệu cuối cùng của mùa hạ, vừa gửi gắm suy ngẫm về con người từng trải. Qua hình ảnh ẩn dụ, nhà thơ gợi ra sự trưởng thành, điềm tĩnh và bản lĩnh trước những biến động của cuộc sống.</div>
+ <div class="section-tools"><span class="status">Phần 6 / 9 · Phân tích khổ 3</span><button class="markbtn" type="button">Đánh dấu đã trình bày ✓</button></div>
+</section>
+
+<section class="section" id="art">
+ <div class="section-head"><span class="section-no">07</span><div><div class="tag">KIẾN THỨC TRỌNG TÂM</div><h2>Đặc sắc nghệ thuật</h2></div></div>
+ <div class="art-grid">
+  <div class="info-card"><h3>Hình ảnh gần gũi, giàu sức gợi</h3><p>Hương ổi, gió se, sương, dòng sông, cánh chim và đám mây đều là những hình ảnh quen thuộc. Qua cách lựa chọn và sắp xếp, chúng gợi được thời điểm giao mùa tinh tế.</p></div>
+  <div class="info-card"><h3>Ngôn ngữ chọn lọc</h3><p>Các từ ngữ như “bỗng”, “phả”, “chùng chình”, “dềnh dàng”, “vội vã”, “vơi dần” diễn tả chính xác trạng thái và nhịp chuyển động của cảnh vật.</p></div>
+  <div class="info-card"><h3>Biện pháp tu từ</h3><p>Nhân hóa làm cảnh vật có dáng vẻ, tâm trạng; tương phản làm rõ nhịp điệu khác nhau; ẩn dụ mở rộng ý nghĩa từ thiên nhiên sang cuộc đời.</p></div>
+  <div class="info-card"><h3>Cảm nhận tinh tế, liên tưởng độc đáo</h3><p>Nhà thơ cảm nhận mùa thu bằng nhiều giác quan, đồng thời có những liên tưởng giàu chất tạo hình và chiều sâu suy tưởng.</p></div>
+ </div>
+ <div class="callout"><b>Giá trị nghệ thuật:</b> Ngôn ngữ giản dị mà giàu sức gợi, hình ảnh thiên nhiên gần gũi, giọng thơ nhẹ nhàng và sâu lắng giúp diễn tả tinh tế khoảnh khắc giao mùa.</div>
+ <div class="section-tools"><span class="status">Phần 7 / 9 · Nghệ thuật</span><button class="markbtn" type="button">Đánh dấu đã trình bày ✓</button></div>
+</section>
+
+<section class="section conclusion" id="conclusion">
+ <div class="section-head"><span class="section-no">08</span><div><div class="tag">TỔNG KẾT</div><h2>Giá trị nội dung và thông điệp</h2></div></div>
+ <p><em>Sang thu</em> ghi lại những biến chuyển nhẹ nhàng của thiên nhiên trong thời điểm cuối hạ đầu thu. Qua ba khổ thơ, cảm nhận của nhà thơ phát triển từ bất ngờ, bâng khuâng trước những tín hiệu đầu tiên đến sự quan sát rộng mở, rồi lắng lại trong suy ngẫm.</p>
+ <div class="big-thought">Từ khoảnh khắc đất trời chuyển mùa, bài thơ gợi nhắc rằng những đổi thay trong cuộc sống đôi khi bắt đầu rất khẽ; trải nghiệm giúp con người thêm sâu sắc, bình tĩnh và vững vàng.</div>
+ <p><b>Nội dung:</b> Tình yêu thiên nhiên, khả năng cảm nhận tinh tế trước thời khắc giao mùa và những suy ngẫm về sự trưởng thành của con người.</p>
+ <p><b>Nghệ thuật:</b> Hình ảnh gần gũi, ngôn ngữ giàu sức gợi, từ láy đặc sắc, nhân hóa, tương phản và ẩn dụ.</p>
+ <div class="section-tools"><span class="status">Phần 8 / 9 · Tổng kết</span><button class="markbtn" type="button">Đánh dấu đã trình bày ✓</button></div>
+</section>
+
+<section class="section" id="review">
+ <div class="section-head"><span class="section-no">09</span><div><div class="tag">CỦNG CỐ KIẾN THỨC</div><h2>Ôn tập nhanh</h2></div></div>
+ <p class="muted">Chọn đáp án cho từng câu rồi bấm “Xem đáp án” để tự kiểm tra.</p>
+ <div class="toolbar"><button class="toolbtn" id="showAll" type="button">Hiện tất cả đáp án</button><button class="toolbtn" id="hideAll" type="button">Ẩn tất cả đáp án</button></div>
+ <div class="quiz">
+  <div class="quiz-item"><h4>1. Tác giả của bài thơ “Sang thu” là ai?</h4><label><input type="radio" name="q1"> A. Xuân Diệu</label><label><input type="radio" name="q1"> B. Hữu Thỉnh</label><label><input type="radio" name="q1"> C. Huy Cận</label><label><input type="radio" name="q1"> D. Chính Hữu</label><div class="answer"><b>Đáp án: B. Hữu Thỉnh.</b> Ông là nhà thơ trưởng thành trong thời kỳ kháng chiến chống Mỹ.</div><button class="toolbtn reveal" type="button">Xem đáp án</button></div>
+  <div class="quiz-item"><h4>2. Tín hiệu đầu tiên báo thu về trong khổ thơ thứ nhất là gì?</h4><label><input type="radio" name="q2"> A. Tiếng chim</label><label><input type="radio" name="q2"> B. Hương ổi</label><label><input type="radio" name="q2"> C. Lá vàng</label><label><input type="radio" name="q2"> D. Cơn mưa</label><div class="answer"><b>Đáp án: B. Hương ổi.</b> Đây là tín hiệu gần gũi, được cảm nhận bằng khứu giác.</div><button class="toolbtn reveal" type="button">Xem đáp án</button></div>
+  <div class="quiz-item"><h4>3. Hình ảnh nào gợi sự giao thoa giữa mùa hạ và mùa thu?</h4><label><input type="radio" name="q3"> A. Sương chùng chình qua ngõ</label><label><input type="radio" name="q3"> B. Chim bắt đầu vội vã</label><label><input type="radio" name="q3"> C. Đám mây mùa hạ vắt nửa mình sang thu</label><label><input type="radio" name="q3"> D. Hương ổi phả vào gió se</label><div class="answer"><b>Đáp án: C.</b> Hình ảnh đám mây tạo liên tưởng như nối liền hai mùa.</div><button class="toolbtn reveal" type="button">Xem đáp án</button></div>
+  <div class="quiz-item"><h4>4. Từ láy “chùng chình” gợi điều gì?</h4><label><input type="radio" name="q4"> A. Sự chuyển động nhanh, mạnh</label><label><input type="radio" name="q4"> B. Sự vội vàng, hấp tấp</label><label><input type="radio" name="q4"> C. Sự chậm rãi, như còn lưu luyến</label><label><input type="radio" name="q4"> D. Sự dữ dội của thiên nhiên</label><div class="answer"><b>Đáp án: C.</b> Từ láy gợi làn sương như đang đi chậm, nấn ná.</div><button class="toolbtn reveal" type="button">Xem đáp án</button></div>
+  <div class="quiz-item"><h4>5. Hình ảnh “sấm” và “hàng cây đứng tuổi” còn gợi liên tưởng nào?</h4><label><input type="radio" name="q5"> A. Sự thay đổi của thời tiết</label><label><input type="radio" name="q5"> B. Những biến động và trải nghiệm của đời người</label><label><input type="radio" name="q5"> C. Niềm vui tuổi thơ</label><label><input type="radio" name="q5"> D. Một cơn bão mùa hè</label><div class="answer"><b>Đáp án: B.</b> “Sấm” gợi biến động, thử thách; “hàng cây đứng tuổi” gợi con người từng trải.</div><button class="toolbtn reveal" type="button">Xem đáp án</button></div>
+ </div>
+ <div class="callout"><b>Ghi nhớ:</b> Khổ 1 – tín hiệu mùa thu; khổ 2 – bức tranh thiên nhiên giao mùa; khổ 3 – suy ngẫm về sự từng trải của con người.</div>
+ <div class="section-tools"><span class="status">Phần 9 / 9 · Ôn tập kiến thức</span><button class="markbtn" type="button">Đánh dấu đã trình bày ✓</button></div>
+</section>
+</main>
+</div>
+<footer>Tài liệu đồng hành với bài thuyết trình “Sang thu” · Hữu Thỉnh. Nội dung được sắp xếp để tiện theo dõi trong lúc trình bày.</footer>
+<script>
+(()=> {
+ const sections=[...document.querySelectorAll('.section')],links=[...document.querySelectorAll('.navlist a')],progress=document.getElementById('progress');
+ const setActive=id=>links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+ const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);if(visible[0])setActive(visible[0].target.id)},{rootMargin:'-18% 0px -62% 0px',threshold:[0,.1,.3,.55]});
+ sections.forEach(s=>observer.observe(s));
+ const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'};addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+ document.querySelectorAll('.markbtn').forEach(btn=>btn.addEventListener('click',()=>{const marked=btn.classList.toggle('marked');btn.textContent=marked?'Đã đánh dấu ✓':'Đánh dấu đã trình bày ✓';const status=btn.closest('.section-tools').querySelector('.status');status.textContent=marked?'ĐÃ TRÌNH BÀY · '+status.textContent.replace('ĐÃ TRÌNH BÀY · ','') : status.textContent.replace('ĐÃ TRÌNH BÀY · ','')}));
+ document.querySelectorAll('.reveal').forEach(btn=>btn.addEventListener('click',()=>{const answer=btn.previousElementSibling;answer.classList.toggle('show');btn.textContent=answer.classList.contains('show')?'Ẩn đáp án':'Xem đáp án'}));
+ document.getElementById('showAll').addEventListener('click',()=>document.querySelectorAll('.answer').forEach(a=>{a.classList.add('show');a.nextElementSibling.textContent='Ẩn đáp án'}));
+ document.getElementById('hideAll').addEventListener('click',()=>document.querySelectorAll('.answer').forEach(a=>{a.classList.remove('show');a.nextElementSibling.textContent='Xem đáp án'}));
+})();
+</script>
+</body>
+</html>
