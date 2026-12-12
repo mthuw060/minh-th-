@@ -325,6 +325,70 @@ body{
 }
 /* === END VISUAL POLISH === */
 
+/* === DECORATIVE LAYER · AUTUMN SCRAPBOOK + BOTANICAL (ADD-ON ONLY) === */
+/* Các họa tiết này chỉ phủ thêm lên chi tiết có sẵn, không thay nền hay cấu trúc slide. */
+.slide:not(.cover):not(.agenda-slide):not(.quiz-intro):not(.closing) .kicker:after{
+ content:"  ·  ❧";font:500 17px/1 var(--body);letter-spacing:0;color:#b17a4b;
+}
+.cover .kicker:after{
+ content:"  ✦  𖧷";font:500 15px var(--body);letter-spacing:.08em;color:#b17a4b;
+}
+.cover .author:before{
+ content:"—  ";color:#bd8956;font-size:.8em;
+}
+.cover .author:after{
+ content:"  —";color:#bd8956;font-size:.8em;
+}
+.agenda-title:after{
+ content:"✦  ·  🍂  ·  ✦";display:block;margin-top:17px;
+ font:500 17px/1.4 var(--head);letter-spacing:.22em;color:#b17a4b;
+}
+.agenda-link{position:relative;overflow:hidden}
+.agenda-link:before{
+ content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;
+ border-radius:4px;background:linear-gradient(#c18a4d,#984b35);opacity:.0;transition:opacity .2s;
+}
+.agenda-link:hover:before{opacity:1}
+.poem-mark:after{
+ content:"❧";display:block;text-align:right;margin-top:10px;
+ color:#a87549;font:400 28px/1 var(--body);opacity:.8;
+}
+.bio-note{position:relative;overflow:hidden}
+.bio-note:after{
+ content:"❧";position:absolute;right:13px;bottom:-16px;
+ color:#a8754924;font:400 68px/1 var(--body);pointer-events:none;
+}
+.analysis-conclusion{position:relative}
+.analysis-conclusion:after{
+ content:"✦";position:absolute;right:13px;top:50%;transform:translateY(-50%);
+ color:#b17a4b88;font-size:18px;pointer-events:none;
+}
+.question-number:after{
+ content:"  ✧";color:#b17a4b;font-size:14px;margin-left:4px;
+}
+.score-card{position:relative;overflow:hidden}
+.score-card:after{
+ content:"✦";position:absolute;right:22px;top:12px;
+ color:#bd925b45;font-size:58px;transform:rotate(12deg);pointer-events:none;
+}
+.closing .thanks:after{
+ content:"  ✧  ❧  ✧";display:block;margin-top:18px;
+ color:#b17a4b;font:400 20px/1 var(--body);letter-spacing:.2em;
+}
+.closing .ornament{letter-spacing:.24em}
+@media(max-width:720px){
+ .agenda-title:after{margin-top:12px;font-size:14px}
+ .analysis-conclusion{padding-right:34px}
+ .score-card:after{right:12px;top:8px;font-size:42px}
+ .cover .author:before{content:""}
+ .cover .author:after{content:""}
+}
+@media(prefers-reduced-motion:reduce){
+ .agenda-link:before{transition:none}
+}
+/* === END DECORATIVE LAYER === */
+
+
 </style>
 </head>
 <body>
