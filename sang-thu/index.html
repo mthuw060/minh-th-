@@ -389,6 +389,126 @@ body{
 /* === END DECORATIVE LAYER === */
 
 
+
+
+/* === EXTRA DECORATIVE UPGRADE · EDITORIAL SCRAPBOOK (CSS ONLY) === */
+/* Các lớp trang trí được thêm chồng lên thiết kế hiện tại; không đổi nền, nội dung hay hành vi. */
+.slide:not(.cover):not(.agenda-slide):not(.quiz-intro):not(.closing){
+  background-image:
+    radial-gradient(circle at 18px 18px,#b77d4b20 1.2px,transparent 1.8px),
+    radial-gradient(circle at calc(100% - 26px) calc(100% - 28px),#bd8a5420 1.5px,transparent 2px);
+  background-size:34px 34px,42px 42px;
+  background-repeat:no-repeat;
+}
+.slide:not(.cover):not(.agenda-slide):not(.quiz-intro):not(.closing)>h2{
+  position:relative;
+}
+.slide:not(.cover):not(.agenda-slide):not(.quiz-intro):not(.closing)>h2:before{
+  content:"✳";
+  position:absolute;right:2px;top:-13px;
+  color:#b77d4b66;font:400 25px/1 var(--body);
+  transform:rotate(14deg);pointer-events:none;
+}
+.slide:not(.cover):not(.agenda-slide):not(.quiz-intro):not(.closing)>.kicker{
+  box-shadow:0 3px 9px #67472810,inset 0 1px 0 #fff;
+}
+.author-grid .photo-slot{
+  position:relative;border:9px solid #fff9ed;border-bottom-width:22px;
+  border-radius:3px;outline:1px solid #d4bb96;
+  transform:rotate(-1.3deg);
+  box-shadow:0 15px 28px #67472820,0 0 0 5px #ead9bd;
+}
+.author-grid .photo-slot:before{
+  content:"HỮU THỈNH  ·  PORTRAIT";
+  position:absolute;z-index:3;left:12px;bottom:4px;
+  color:#896c54;font:600 9px/1 var(--head);letter-spacing:.15em;
+  pointer-events:none;
+}
+.poem{
+  box-shadow:0 14px 28px #67472814, inset 0 1px 0 #fff;
+}
+.poem:after{
+  content:"SANG THU  /  THƠ";
+  position:absolute;right:17px;bottom:10px;
+  color:#a77a526e;font:600 9px/1 var(--head);letter-spacing:.18em;
+  pointer-events:none;
+}
+.poem-mark{position:relative}
+.poem-mark:before{
+  content:"FIELD NOTE";
+  position:absolute;left:17px;top:-10px;
+  padding:3px 9px;background:#a96140;color:#fff8eb;
+  font:700 9px/1.3 var(--head);letter-spacing:.16em;
+  transform:rotate(-3deg);box-shadow:0 3px 7px #593b2420;
+}
+.analysis{position:relative}
+.analysis:before{
+  content:"✦  GHI CHÚ / CẢM NHẬN";
+  position:absolute;right:24px;top:13px;
+  color:#a77b55a8;font:600 9px/1 var(--head);letter-spacing:.16em;
+  pointer-events:none;
+}
+.analysis-card{border-radius:5px 16px 16px 16px}
+.analysis-card:before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,#d3a15f,#9b5439);
+  opacity:.75;pointer-events:none;
+}
+.analysis-card:nth-child(2){transform:translateY(7px) rotate(.35deg)}
+.analysis-card:nth-child(3){transform:translateY(-3px) rotate(-.3deg)}
+.analysis-card:nth-child(2):hover,.analysis-card:nth-child(3):hover{transform:translateY(-3px) rotate(0)}
+.analysis-no{outline:3px solid #ead8bb;outline-offset:2px}
+.analysis-conclusion{border:1px dashed #c6a276;border-left:4px solid #a65e3e}
+.agenda-link:nth-child(1){transform:rotate(-.35deg)}
+.agenda-link:nth-child(2){transform:translateX(9px) rotate(.25deg)}
+.agenda-link:nth-child(3){transform:rotate(-.2deg)}
+.agenda-link:nth-child(1):after,.agenda-link:nth-child(3):after{
+  content:"✦";position:absolute;right:15px;top:-9px;
+  color:#bb8b54;font-size:18px;pointer-events:none;
+}
+.option{
+  position:relative;border-radius:5px 15px 15px 15px;
+  box-shadow:0 5px 13px #6747280c,inset 0 1px 0 #fff;
+}
+.option:before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  border-radius:5px 0 0 5px;background:#c99a60;opacity:.6;
+}
+.option:hover{box-shadow:0 10px 20px #67472818}
+.question-number{box-shadow:0 4px 10px #67472812,inset 0 1px 0 #fff}
+.quiz-intro .big-icon{
+  filter:drop-shadow(0 9px 7px #70472b22);
+  transform:rotate(-5deg);
+}
+.score-card{border-style:dashed;border-width:2px;box-shadow:0 14px 28px #67472814}
+.closing .ornament{
+  text-shadow:0 5px 15px #a8754930;
+  transform:rotate(-2deg);
+}
+.closing:before{
+  border-style:dashed;
+  box-shadow:inset 0 0 0 7px #fff4;
+}
+.cover .photo-garland{transform:rotate(-1deg)}
+.cover .garland-frame:nth-child(2){box-shadow:0 13px 22px #4d321f35,0 2px 4px #4d321f18}
+.cover .sticker.label{border:1px dashed #f6d9b5;outline:3px solid #a65a4230;outline-offset:3px}
+.cover .cover-note:after{
+  content:"✦  ✧  ✦";display:block;margin-top:17px;
+  color:#b17a4b;font:400 17px/1 var(--head);letter-spacing:.28em;
+}
+@media(max-width:720px){
+  .analysis:before{right:15px;top:8px;font-size:8px}
+  .analysis-card:nth-child(2),.analysis-card:nth-child(3){transform:none}
+  .agenda-link:nth-child(2){transform:none}
+  .poem:after{font-size:8px;right:12px}
+  .author-grid .photo-slot{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .agenda-link:nth-child(1),.agenda-link:nth-child(2),.agenda-link:nth-child(3),
+  .cover .photo-garland{transform:none}
+}
+/* === END EXTRA DECORATIVE UPGRADE === */
+
 </style>
 </head>
 <body>
